@@ -1,0 +1,11 @@
+{
+  "Noise Schedule Explorer": "ノイズスケジュール・エクスプローラー",
+  "Interactive · Noise Schedule Explorer": "インタラクティブ · ノイズスケジュール・エクスプローラー",
+  "All schedules define <code>xₜ = αₜ x₀ + σₜ ε</code>. They fall into three families depending on how αₜ and σₜ relate. Toggle schedules below, then drag the slider to noisify the cat under each simultaneously.": "すべてのスケジュールは <code>xₜ = αₜ x₀ + σₜ ε</code> を定義します。αₜ と σₜ の関係に応じて3つのファミリーに分類されます。下でスケジュールを切り替え、スライダーをドラッグしてそれぞれの設定で同時に猫にノイズを加えてみましょう。",
+  "αₜ (signal remaining)": "αₜ（残存信号）",
+  "σₜ (noise injected)": "σₜ（注入ノイズ）",
+  "drag to noisify →": "ドラッグしてノイズ付加 →",
+  "Variance Preserving (VP)": "分散保存型（VP）",
+  "Variance Exploding (VE)": "分散発散型（VE）",
+  "Linear Interpolation": "線形補間"
+}

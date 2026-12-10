@@ -10,19 +10,19 @@
     try {
       var params = new URLSearchParams(location.search);
       var q = params.get('lang');
-      if (q === 'zh' || q === 'en') return q;
-      if (q === 'bilingual') return 'zh';
+      if (q === 'zh' || q === 'en' || q === 'ja') return q;
+      if (q === 'bilingual' || q === 'zh-ja') return 'zh';
+      if (q === 'en-ja') return 'ja';
       var stored = localStorage.getItem('site_lang_mode');
       if (stored === 'en') return 'en';
-      if (stored === 'zh' || stored === 'bilingual') return 'zh';
+      if (stored === 'en-ja') return 'ja';
+      if (stored === 'zh' || stored === 'bilingual' || stored === 'zh-ja') return 'zh';
     } catch (e) {}
     return 'en';
   }
 
   var activeLang = getInitialLang();
   var allDicts = window.__DIFFUSION_ASSETS_I18N__ || {};
-  var demoDict = allDicts[demoName] || {};
-  var commonDict = allDicts.__common__ || {};
 
   function norm(s) {
     return String(s || '')
@@ -58,11 +58,18 @@
     });
   }
 
-  registerDict(commonDict);
-  registerDict(demoDict);
+  function rebuildMaps() {
+    exactMap = Object.create(null);
+    prefixRules = [];
+    var langBundle = allDicts[activeLang] || {};
+    registerDict(langBundle.__common__);
+    registerDict(langBundle[demoName]);
+  }
+
+  rebuildMaps();
 
   function translateString(raw) {
-    if (activeLang !== 'zh' || typeof raw !== 'string' || !raw) return raw;
+    if ((activeLang !== 'zh' && activeLang !== 'ja') || typeof raw !== 'string' || !raw) return raw;
     if (raw in exactMap) return exactMap[raw];
     var trimmed = raw.trim();
     if (trimmed in exactMap) {
@@ -111,10 +118,10 @@
   function applyDomTranslation() {
     isApplying = true;
     try {
-      document.documentElement.lang = activeLang === 'zh' ? 'zh-CN' : 'en';
+      document.documentElement.lang = activeLang === 'zh' ? 'zh-CN' : activeLang === 'ja' ? 'ja' : 'en';
 
       if (origTitle === null) origTitle = document.title;
-      document.title = activeLang === 'zh' ? translateString(origTitle) : origTitle;
+      document.title = (activeLang === 'zh' || activeLang === 'ja') ? translateString(origTitle) : origTitle;
 
       // First pass: check elements whose normalized innerHTML matches a rich entry
       var richSelectors = 'h1,h2,h3,h4,p,div.note,div.desc,div.panel-title,div.panel-eq,div.slider-label,label,button,span,section,th,td,li';
@@ -279,9 +286,10 @@
   window.addEventListener('message', function (ev) {
     var data = ev && ev.data;
     if (!data || data.type !== 'site-lang-change') return;
-    var next = data.lang === 'en' ? 'en' : 'zh';
+    var next = data.lang === 'en' ? 'en' : data.lang === 'ja' ? 'ja' : 'zh';
     if (next === activeLang) return;
     activeLang = next;
+    rebuildMaps();
     applyDomTranslation();
     triggerRedraw();
   });

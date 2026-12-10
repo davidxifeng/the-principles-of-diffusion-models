@@ -1,0 +1,13 @@
+{
+  "ODE vs SDE: Continuity vs Fokker-Planck": "ODE vs SDE：連続の式 vs フォッカー・プランク方程式",
+  "Interactive · ODE Transport vs SDE Diffusion": "インタラクティブ · ODE 輸送 vs SDE 拡散",
+  "Both panels transport particles from noise (t=1) toward data (t=0) using the <strong>same velocity field</strong>. <strong>Left (ODE)</strong>: pure transport, no randomness — density obeys the <em>continuity equation</em>. <strong>Right (SDE)</strong>: same transport <strong>plus Gaussian jitter</strong> at each step — density obeys the <em>Fokker–Planck equation</em>. Watch how the noise term <strong>blurs</strong> the particle cloud. Press <strong>Play</strong>.": "両方のパネルは<strong>同じ速度場</strong>を用いて、粒子をノイズ（t=1）からデータ（t=0）へ輸送します。<strong>左（ODE）</strong>：純粋な輸送でランダム性はなく、密度は<em>連続の式</em>に従います。<strong>右（SDE）</strong>：同じ輸送に各ステップで<strong>ガウスジッター</strong>を加えたもので、密度は<em>フォッカー・プランク方程式</em>に従います。ノイズ項が粒子群をどのように<strong>ぼかす</strong>か観察してください。<strong>再生</strong>を押してください。",
+  "▶ Play": "▶ 再生",
+  "Step →": "ステップ →",
+  "↺ Reset": "↺ リセット",
+  "Both start from <strong>identical</strong> particles. The ODE cloud stays tight — density only <em>flows</em>. The SDE cloud spreads — the extra ½g²Δp term pushes mass from dense regions into sparse ones. This is the difference between the <strong>continuity equation</strong> (pure transport) and the <strong>Fokker–Planck equation</strong> (transport + diffusion).": "どちらも<strong>同一の</strong>粒子から開始します。ODE の粒子群は密集したまま、密度は単に<em>流れます</em>。SDE の粒子群は広がります—余分な ½g²Δp 項が密な領域から疎な領域へ質量を押し出します。これが<strong>連続の式</strong>（純粋な輸送）と<strong>フォッカー・プランク方程式</strong>（輸送＋拡散）の違いです。",
+  "noise g =": "ノイズ g =",
+  "ODE (continuity equation)": "ODE（連続の式）",
+  "SDE (Fokker–Planck)": "SDE（フォッカー・プランク）",
+  "⏸ Pause": "⏸ 一時停止"
+}

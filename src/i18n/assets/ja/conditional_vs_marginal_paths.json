@@ -1,0 +1,17 @@
+{
+  "Conditional vs Marginal Paths": "条件付き経路 vs 周辺経路",
+  "Interactive · Conditional Paths vs ODE Trajectories": "インタラクティブ · 条件付き経路 vs ODE 軌道",
+  "Data lives at two points <code>x₀ ∈ {−μ, +μ}</code>; noise is <code>ε ~ 𝒩(0,1)</code>. Each <strong style=\"color:#999\">gray line</strong> is a <em>conditional path</em> <code>xₜ = (1−t)x₀ + tε</code> — always perfectly straight. Each <strong style=\"color:#c23616\">red curve</strong> is an <em>ODE trajectory</em> following the <em>marginal</em> velocity <code>v(x,t) = 𝔼[ε−x₀ | xₜ=x]</code> — clearly curved, because the velocity averages over all possible (x₀, ε) pairs. <strong>Click on the right edge (t=1) to launch new ODE trajectories.</strong>": "データは2点 <code>x₀ ∈ {−μ, +μ}</code> に存在し、ノイズは <code>ε ~ 𝒩(0,1)</code> です。各<strong style=\"color:#999\">灰色の線</strong>は<em>条件付き経路</em> <code>xₜ = (1−t)x₀ + tε</code> であり、常に完全に直線です。各<strong style=\"color:#c23616\">赤い曲線</strong>は<em>周辺</em>速度 <code>v(x,t) = 𝔼[ε−x₀ | xₜ=x]</code> に従う <em>ODE 軌道</em>であり、速度がすべての可能な (x₀, ε) ペアにわたって平均化されるため、明確に曲がっています。<strong>右端（t=1）をクリックして新しい ODE 軌道を発射できます。</strong>",
+  "↺ Reset trajectories": "↺ 軌道をリセット",
+  "+ Many trajectories": "+ 多数の軌道を追加",
+  "The conditional paths are all straight — by construction. But the <em>ODE trajectories that a sampler actually follows</em> are curved, because the marginal velocity field routes particles nonlinearly toward data modes. This is why <em>linear interpolation ≠ fast sampling</em>: the solver must still trace these curves accurately.": "条件付き経路は構成上すべて直線です。しかし、<em>サンプラーが実際に辿る ODE 軌道</em>は、周辺速度場が粒子をデータモードへ向かって非線形に誘導するため曲がります。これが<em>線形補間 ≠ 高速サンプリング</em>である理由であり、ソルバーは依然としてこれらの曲線を正確に追跡する必要があります。",
+  "Legend": "凡例",
+  "conditional path (straight)": "条件付き経路（直線）",
+  "ODE trajectory (curved!)": "ODE 軌道（曲線！）",
+  "Data separation μ =": "データ間隔 μ =",
+  "t=0 (left) = data": "t=0（左）= データ",
+  "t=1 (right) = noise": "t=1（右）= ノイズ",
+  "ODE goes right→left (sampling)": "ODE は右→左へ進む（サンプリング）",
+  "t (time)": "t（時刻）",
+  "x (position)": "x（位置）"
+}

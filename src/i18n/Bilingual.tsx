@@ -6,6 +6,7 @@ interface BilingualBlockProps {
   as?: 'p' | 'li' | 'blockquote' | 'div';
   en: string;
   zh: string;
+  ja?: string;
   math?: string[];
   blockMath?: string[];
   links?: RichLinkMeta[];
@@ -17,6 +18,7 @@ export function BilingualBlock({
   as = 'p',
   en,
   zh,
+  ja,
   math,
   blockMath,
   links,
@@ -42,15 +44,19 @@ export function BilingualBlock({
     );
   }
 
+  const primaryText = mode === 'en-ja' ? (ja ?? en) : zh;
+  const secondaryText = mode === 'zh-ja' ? (ja ?? en) : en;
+  const secondaryLang = mode === 'zh-ja' ? 'ja' : 'en';
+
   if (as === 'li') {
     return (
       <li className={className}>
-        <RichText text={zh} math={math} blockMath={blockMath} links={links} />
+        <RichText text={primaryText} math={math} blockMath={blockMath} links={links} />
         <div
-          lang="en"
+          lang={secondaryLang}
           className={`mt-1.5 border-l-2 border-slate-200 pl-3 text-[0.88em] leading-relaxed text-slate-500 dark:border-slate-700 dark:text-slate-400 ${enClassName}`}
         >
-          <RichText text={en} math={math} blockMath={blockMath} links={links} />
+          <RichText text={secondaryText} math={math} blockMath={blockMath} links={links} />
         </div>
       </li>
     );
@@ -60,13 +66,13 @@ export function BilingualBlock({
     return (
       <blockquote className={className}>
         <div>
-          <RichText text={zh} math={math} blockMath={blockMath} links={links} />
+          <RichText text={primaryText} math={math} blockMath={blockMath} links={links} />
         </div>
         <div
-          lang="en"
+          lang={secondaryLang}
           className={`mt-2 text-[0.85em] not-italic leading-relaxed text-slate-500 dark:text-slate-400 ${enClassName}`}
         >
-          <RichText text={en} math={math} blockMath={blockMath} links={links} />
+          <RichText text={secondaryText} math={math} blockMath={blockMath} links={links} />
         </div>
       </blockquote>
     );
@@ -75,13 +81,13 @@ export function BilingualBlock({
   return (
     <Tag className={className}>
       <span className="block">
-        <RichText text={zh} math={math} blockMath={blockMath} links={links} />
+        <RichText text={primaryText} math={math} blockMath={blockMath} links={links} />
       </span>
       <span
-        lang="en"
+        lang={secondaryLang}
         className={`mt-1.5 block border-l-2 border-slate-200/90 pl-3.5 text-[0.88em] leading-relaxed text-slate-500 dark:border-slate-700/90 dark:text-slate-400 ${enClassName}`}
       >
-        <RichText text={en} math={math} blockMath={blockMath} links={links} />
+        <RichText text={secondaryText} math={math} blockMath={blockMath} links={links} />
       </span>
     </Tag>
   );
@@ -92,6 +98,7 @@ interface BilingualHeadingProps {
   id?: string;
   en: string;
   zh: string;
+  ja?: string;
   math?: string[];
   links?: RichLinkMeta[];
   className?: string;
@@ -111,6 +118,7 @@ export function BilingualHeading({
   id,
   en,
   zh,
+  ja,
   math,
   links,
   className = '',
@@ -118,7 +126,10 @@ export function BilingualHeading({
 }: BilingualHeadingProps) {
   const { mode } = useLanguage();
   const Tag = as;
-  const tocTitle = mode === 'en' ? stripTags(en) : stripTags(zh);
+  const primaryText = mode === 'en' ? en : mode === 'en-ja' ? (ja ?? en) : zh;
+  const secondaryText = mode === 'zh-ja' ? (ja ?? en) : en;
+  const secondaryLang = mode === 'zh-ja' ? 'ja' : 'en';
+  const tocTitle = stripTags(primaryText);
 
   const subtitleSize =
     as === 'h1'
@@ -136,20 +147,18 @@ export function BilingualHeading({
       data-toc-level={tocLevel}
       className={className}
     >
-      {mode === 'en' ? (
-        <RichText text={en} math={math} links={links} />
-      ) : mode === 'zh' ? (
-        <RichText text={zh} math={math} links={links} />
+      {mode === 'en' || mode === 'zh' ? (
+        <RichText text={primaryText} math={math} links={links} />
       ) : (
         <>
           <span className="block">
-            <RichText text={zh} math={math} links={links} />
+            <RichText text={primaryText} math={math} links={links} />
           </span>
           <span
-            lang="en"
+            lang={secondaryLang}
             className={`mt-1 block tracking-normal text-slate-400 dark:text-slate-400 ${subtitleSize}`}
           >
-            <RichText text={en} math={math} links={links} />
+            <RichText text={secondaryText} math={math} links={links} />
           </span>
         </>
       )}
@@ -160,11 +169,13 @@ export function BilingualHeading({
 interface BilingualInlineProps {
   en: string;
   zh: string;
+  ja?: string;
   className?: string;
 }
 
-export function BilingualInline({ en, zh, className }: BilingualInlineProps) {
+export function BilingualInline({ en, zh, ja, className }: BilingualInlineProps) {
   const { mode } = useLanguage();
   if (mode === 'en') return <span className={className}>{en}</span>;
+  if (mode === 'en-ja') return <span className={className}>{ja ?? en}</span>;
   return <span className={className}>{zh}</span>;
 }

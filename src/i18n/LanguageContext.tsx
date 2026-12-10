@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useMemo, useState } from '
 import type { LanguageMode } from './types';
 import uiEn from './locales/ui.en.json';
 import uiZh from './locales/ui.zh.json';
+import uiJa from './locales/ui.ja.json';
 
 type UiDict = Record<string, string>;
 
@@ -13,7 +14,7 @@ function parseLangFromLocation(): LanguageMode | null {
   const checkParams = (raw: string): LanguageMode | null => {
     const params = new URLSearchParams(raw);
     const val = params.get('lang');
-    if (val === 'zh' || val === 'bilingual' || val === 'en') return val;
+    if (val === 'zh' || val === 'bilingual' || val === 'en' || val === 'en-ja' || val === 'zh-ja') return val;
     return null;
   };
 
@@ -38,7 +39,7 @@ function getInitialMode(): LanguageMode {
 
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored === 'zh' || stored === 'bilingual' || stored === 'en') {
+    if (stored === 'zh' || stored === 'bilingual' || stored === 'en' || stored === 'en-ja' || stored === 'zh-ja') {
       return stored;
     }
   } catch {
@@ -65,20 +66,21 @@ interface LanguageContextValue {
   isBilingual: boolean;
   isEn: boolean;
   /** Effective locale for UI chrome and interactive iframes ('zh' in zh/bilingual, 'en' in en) */
-  uiLocale: 'zh' | 'en';
-  /** Translate a UI key (returns ZH in zh/bilingual, EN in en) */
+  uiLocale: 'zh' | 'en' | 'ja';
+  /** Translate a UI key */
   t: (key: string, params?: Record<string, string | number>) => string;
-  /** Get both EN and ZH strings for BilingualBlock / BilingualHeading */
+  /** Get EN, ZH, and JA strings for BilingualBlock / BilingualHeading */
   pair: (
     key: string,
     params?: Record<string, string | number>,
-  ) => { en: string; zh: string };
+  ) => { en: string; zh: string; ja: string };
 }
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 const enDict: UiDict = uiEn;
 const zhDict: UiDict = uiZh;
+const jaDict: UiDict = uiJa;
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [mode, setModeState] = useState<LanguageMode>(getInitialMode);
@@ -93,17 +95,23 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   };
 
   useEffect(() => {
-    const uiLocale: 'zh' | 'en' = mode === 'en' ? 'en' : 'zh';
-    document.documentElement.lang = uiLocale === 'zh' ? 'zh-CN' : 'en';
+    const uiLocale: 'zh' | 'en' | 'ja' =
+      mode === 'en' ? 'en' : mode === 'en-ja' ? 'ja' : 'zh';
+    document.documentElement.lang =
+      uiLocale === 'zh' ? 'zh-CN' : uiLocale === 'ja' ? 'ja' : 'en';
     document.documentElement.dataset.langMode = mode;
 
-    const titleKey = mode === 'en' ? 'site.title' : 'site.title';
+    const titleKey = 'site.title';
     const nextTitle =
       mode === 'en'
         ? enDict[titleKey] || 'The Principles of Diffusion Models'
         : mode === 'bilingual'
           ? `${zhDict[titleKey] || '扩散模型原理'} · ${enDict[titleKey] || 'The Principles of Diffusion Models'}`
-          : zhDict[titleKey] || '扩散模型原理';
+          : mode === 'en-ja'
+            ? `${jaDict[titleKey] || '拡散モデルの原理'} · ${enDict[titleKey] || 'The Principles of Diffusion Models'}`
+            : mode === 'zh-ja'
+              ? `${zhDict[titleKey] || '扩散模型原理'} · ${jaDict[titleKey] || '拡散モデルの原理'}`
+              : zhDict[titleKey] || '扩散模型原理';
     document.title = nextTitle;
 
     // Broadcast live language switch to all embedded interactive panel iframes
@@ -121,19 +129,23 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   }, [mode]);
 
   const value = useMemo<LanguageContextValue>(() => {
-    const uiLocale: 'zh' | 'en' = mode === 'en' ? 'en' : 'zh';
+    const uiLocale: 'zh' | 'en' | 'ja' =
+      mode === 'en' ? 'en' : mode === 'en-ja' ? 'ja' : 'zh';
 
     const t = (key: string, params?: Record<string, string | number>) => {
       const raw =
         uiLocale === 'en'
           ? enDict[key] ?? zhDict[key] ?? key
-          : zhDict[key] ?? enDict[key] ?? key;
+          : uiLocale === 'ja'
+            ? jaDict[key] ?? enDict[key] ?? key
+            : zhDict[key] ?? enDict[key] ?? key;
       return interpolate(raw, params);
     };
 
     const pair = (key: string, params?: Record<string, string | number>) => ({
       en: interpolate(enDict[key] ?? key, params),
       zh: interpolate(zhDict[key] ?? enDict[key] ?? key, params),
+      ja: interpolate(jaDict[key] ?? enDict[key] ?? key, params),
     });
 
     return {

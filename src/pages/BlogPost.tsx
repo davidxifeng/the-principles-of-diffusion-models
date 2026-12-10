@@ -12,10 +12,12 @@ import type { BlogNode, LanguageMode } from '../i18n/types';
 import blogStructureRaw from '../i18n/locales/blog.structure.json';
 import blogEnRaw from '../i18n/locales/blog.en.json';
 import blogZhRaw from '../i18n/locales/blog.zh.json';
+import blogJaRaw from '../i18n/locales/blog.ja.json';
 
 const blogStructure = blogStructureRaw as BlogNode[];
 const blogEn = blogEnRaw as Record<string, string>;
 const blogZh = blogZhRaw as Record<string, string>;
+const blogJa = blogJaRaw as Record<string, string>;
 
 const officialBlogpostUrl =
   'https://iclr-blogposts.github.io/2026/blog/2026/tracing-principles-behind-modern-diffusion-models/';
@@ -418,7 +420,8 @@ function OfficialBlogpostCitation() {
 function blogPair(id: string) {
   const en = blogEn[id] ?? id;
   const zh = blogZh[id] ?? en;
-  return { en, zh };
+  const ja = blogJa[id] ?? en;
+  return { en, zh, ja };
 }
 
 function renderBlogNodes(nodes: BlogNode[], prefix: string, mode: LanguageMode): JSX.Element[] {

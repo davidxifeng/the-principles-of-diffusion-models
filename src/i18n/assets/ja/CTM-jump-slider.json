@@ -1,0 +1,19 @@
+{
+  "CTM · Long jump and local diffusion slope": "CTM · 長いジャンプと局所拡散勾配",
+  "<strong>One network</strong> learns long jumps and local slopes": "<strong>1つのネットワーク</strong>が長いジャンプと局所勾配を学習する",
+  "Long jump": "長いジャンプ",
+  "Infinitesimal jump": "無限小ジャンプ",
+  "Drag the thumb or use the arrow keys.": "つまみをドラッグするか、矢印キーを使用してください。",
+  "Full screen": "全画面表示",
+  "Jump size": "ジャンプサイズ",
+  "ODE trajectory": "ODE軌道",
+  "0 (clean)": "0 (クリーン)",
+  "T (noise)": "T (ノイズ)",
+  "Diffusion slope": "拡散勾配",
+  "A is fixed at time t. The slider chooses an earlier target time s. One brown arc marks the jump to the selected point on the original ODE trajectory. The green tangent at A becomes prominent as s approaches t.": "Aは時刻 t に固定されています。スライダーはより早い目標時刻 s を選択します。1本の茶色の弧は、元のODE軌道上の選択された点へのジャンプを示します。s が t に近づくにつれて、Aにおける緑色の接線が顕著になります。",
+  "Large gap": "大きなギャップ",
+  "Zero gap": "ゼロギャップ",
+  "Largest illustrated time gap, long jump": "図示された最大の時間ギャップ（ロングジャンプ）",
+  "Target time": "目標時刻",
+  "Exit full screen": "全画面表示を終了"
+}

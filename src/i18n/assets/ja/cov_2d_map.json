@@ -1,0 +1,23 @@
+{
+  "2D Change of Variable — Discrete Layers": "2次元変数変換 — 離散層",
+  "Interactive · 2D Change of Variable: Discrete Layers from Noise to Data": "インタラクティブ · 2次元変数変換：ノイズからデータへの離散層",
+  "Start from Gaussian noise and apply a chain of discrete change-of-variable maps. The slider shows the layer index <code>L = 1,2,⋯,100,⋯,∞</code>. At finite <code>L</code>, the transport is written as a composition of maps <code>Ψ₁ ∘ ⋯ ∘ Ψ_L</code>. At <code>L=∞</code>, this becomes the <strong>continuity equation</strong> <code>∂pₜ/∂t = −∇·(pₜ v)</code>. The deformed background mesh stays visible so you can directly see the Jacobian effect: compressed cells indicate higher density, stretched cells indicate lower density.": "ガウスノイズから出発し、離散的な変数変換写像の連鎖を適用します。スライダーは層インデックス <code>L = 1,2,⋯,100,⋯,∞</code> を示します。有限の <code>L</code> では、輸送は写像の合成 <code>Ψ₁ ∘ ⋯ ∘ Ψ_L</code> として記述されます。<code>L=∞</code> では、これは<strong>連続の方程式</strong> <code>∂pₜ/∂t = −∇·(pₜ v)</code> となります。変形された背景メッシュが表示されたままになるため、ヤコビアンの効果を直接確認できます：圧縮されたセルは高い密度を、引き伸ばされたセルは低い密度を示します。",
+  "Discrete transport layer": "離散輸送層",
+  "(1 = first map, 100 = data, ∞ = continuous-limit reference)": "(1 = 最初の写像, 100 = データ, ∞ = 連続極限の参照)",
+  "first map": "最初の写像",
+  "grid deformation": "グリッド変形",
+  "density p_L": "密度 p_L",
+  "trajectories": "軌道",
+  "particles": "粒子",
+  "One big Ψ: noise → Ψ → data": "1つの大きな Ψ：ノイズ → Ψ → データ",
+  "noise → Ψ₁ → Ψ₂ → data": "ノイズ → Ψ₁ → Ψ₂ → データ",
+  "cells compress": "セルが圧縮",
+  "→ density ↑": "→ 密度 ↑",
+  "L = ∞<div class=\"sub\">continuous limit</div>": "L = ∞<div class=\"sub\">連続極限</div>",
+  "L = 1<div class=\"sub\">first map</div>": "L = 1<div class=\"sub\">最初の写像</div>",
+  "L = 100<div class=\"sub\">data state</div>": "L = 100<div class=\"sub\">データ状態</div>",
+  "<strong>L = 1:</strong> One big change-of-variable Ψ. Each particle jumps in a straight line from noise to data. The grid deforms in one shot — cells near data modes compress (density ↑), cells in between stretch (density ↓). This is the standard formula: <strong>p₁(x₁) = p₀(Ψ⁻¹(x₁)) · |det ∂Ψ⁻¹/∂x₁|</strong>.": "<strong>L = 1：</strong> 1つの大きな変数変換 Ψ。各粒子はノイズからデータへ直線的にジャンプします。グリッドは一度に変形し、データモード付近のセルは圧縮され（密度 ↑）、その間のセルは引き伸ばされます（密度 ↓）。これは標準的な公式 <strong>p₁(x₁) = p₀(Ψ⁻¹(x₁)) · |det ∂Ψ⁻¹/∂x₁|</strong> です。",
+  "<strong>L = 2:</strong> 2 chained maps Ψ₁ ∘ Ψ₂. Each step is a smaller change-of-variable — trajectories have 2 visible segments. The Jacobians multiply, or in log form add up: <strong>log p_T = log p₀ − Σₖ log|det ∂Ψₖ/∂x|</strong>.": "<strong>L = 2：</strong> 2つの連鎖した写像 Ψ₁ ∘ Ψ₂。各ステップがより小さな変数変換となり、軌道には2つの明確な線分が現れます。ヤコビアンは乗算され、対数形式では加算されます：<strong>log p_T = log p₀ − Σₖ log|det ∂Ψₖ/∂x|</strong>。",
+  "<strong>L = ∞:</strong> The continuous limit. Infinitely many infinitesimal change-of-variable maps give the <strong>continuity equation: ∂pₜ/∂t = −∇·(pₜ v)</strong>. The grid deformation is the true flow map in the continuous limit.": "<strong>L = ∞：</strong> 連続極限。無限に多くの微小な変数変換写像により、<strong>連続の方程式：∂pₜ/∂t = −∇·(pₜ v)</strong> が得られます。グリッドの変形は連続極限における真のフロー写像となります。",
+  "noise → Ψ₁ → Ψ₂ → ⋯ → Ψ_{0} → data": "ノイズ → Ψ₁ → Ψ₂ → ⋯ → Ψ_{0} → データ"
+}

@@ -7,8 +7,9 @@ import { BilingualBlock, BilingualHeading } from '../i18n/Bilingual';
 
 const ERRATA_URL = '/assets/errata.pdf';
 
-function formatDate(d: Date, locale: 'zh' | 'en') {
-  return d.toLocaleDateString(locale === 'zh' ? 'zh-CN' : 'en-US', {
+function formatDate(d: Date, locale: 'zh' | 'en' | 'ja') {
+  const intlLocale = locale === 'zh' ? 'zh-CN' : locale === 'ja' ? 'ja-JP' : 'en-US';
+  return d.toLocaleDateString(intlLocale, {
     year: 'numeric',
     month: 'short',
     day: '2-digit',

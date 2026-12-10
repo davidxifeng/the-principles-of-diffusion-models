@@ -1,0 +1,20 @@
+{
+  "Global vs Local: Two Views of Forward Noising": "大域的 vs 局所的：順方向ノイズ付加の2つの視点",
+  "Interactive · Global vs Local: Two Views of the Same Forward Process": "インタラクティブ · 大域的 vs 局所的：同一の順過程の2つの視点",
+  "<strong>Top row</strong>: the <em>global</em> coefficients <code>&#x3B1;&#x209C;</code> and <code>&#x3C3;&#x209C;</code> (accumulated signal &amp; noise) alongside the <em>local</em> SDE coefficients <code>f(t)</code> and <code>g&#xB2;(t)</code> (instantaneous drift &amp; diffusion). They describe the <strong>same</strong> forward process from different angles.<br /> <strong>Bottom</strong>: a 1D particle starts at <code>x&#x2080;</code>. The <span style=\"color: #1e3a5f\"><strong>blue curve</strong></span> shows x&#x209C; computed via the <em>global formula</em> <code >x&#x209C; = &#x3B1;&#x209C;x&#x2080; + &#x3C3;&#x209C;&#x3B5;</code >. The <span style=\"color: #c23616\"><strong>red dots</strong></span> show x&#x209C; computed by <em>accumulating local SDE steps</em>. They agree &mdash; two views, one process.": "<strong>上段</strong>：<em>大域的</em>係数 <code>&#x3B1;&#x209C;</code> と <code>&#x3C3;&#x209C;</code>（累積信号とノイズ）、および<em>局所的</em> SDE 係数 <code>f(t)</code> と <code>g&#xB2;(t)</code>（瞬間ドリフトと拡散）。これらは<strong>同一の</strong>順過程を異なる角度から記述しています。<br /> <strong>下段</strong>：1次元粒子が <code>x&#x2080;</code> から出発します。<span style=\"color: #1e3a5f\"><strong>青い曲線</strong></span>は<em>大域公式</em> <code >x&#x209C; = &#x3B1;&#x209C;x&#x2080; + &#x3C3;&#x209C;&#x3B5;</code > により計算された x&#x209C; を示します。<span style=\"color: #c23616\"><strong>赤い点</strong></span>は<em>局所 SDE ステップを累積</em>して計算された x&#x209C; を示します。両者は一致します &mdash; 2つの視点、1つの過程です。",
+  "VP (Cosine)": "VP（コサイン）",
+  "Linear (FM)": "線形（FM）",
+  "VE (EDM)": "VE（EDM）",
+  "(accumulated signal & noise) alongside the": "（累積信号とノイズ）、および",
+  "(instantaneous drift & diffusion). They describe the": "（瞬間ドリフトと拡散）。これらは",
+  "shows xₜ computed via the": "は次式で計算された xₜ を示します：",
+  "show xₜ computed by": "は次により計算された xₜ を示します：",
+  ". They agree — two views, one process.": "。両者は一致します — 2つの視点、1つの過程です。",
+  "schedule:": "スケジュール：",
+  "time t =": "時刻 t =",
+  "Particle trajectory: x\\u209C vs t": "粒子の軌道：xₜ vs t",
+  "\\u2014 global formula": "— 大域公式",
+  "\\u2022 local SDE steps": "• 局所 SDE ステップ",
+  "<strong>Top left</strong>: \\u03B1\\u209C (how much signal survives) and \\u03C3\\u209C (how much noise is injected) \\u2014 the <em>global</em> view. <strong>Top right</strong>: f(t) = \\u03B1\\u0307\\u209C/\\u03B1\\u209C (instantaneous drift rate) and g\\u00B2(t) (instantaneous diffusion rate) \\u2014 the <em>local</em> view. They are linked by differentiation: f and g\\u00B2 are determined by \\u03B1 and \\u03C3, and vice versa. <strong>Bottom</strong>: the blue curve and red dots show the <em>same</em> x\\u209C computed both ways. The global formula gives one number directly; the local SDE reaches it by accumulating many tiny steps. Same answer, different bookkeeping.": "<strong>左上</strong>：αₜ（信号の残存割合）と σₜ（注入されるノイズ量）— <em>大域的</em>視点。<strong>右上</strong>：f(t) = α̇ₜ/αₜ（瞬間ドリフト率）と g²(t)（瞬間拡散率）— <em>局所的</em>視点。両者は微分で結びついています：f と g² は α と σ によって決まり、その逆も成り立ちます。<strong>下段</strong>：青い曲線と赤い点は、両方の方法で計算した<em>同じ</em> xₜ を示しています。大域公式は1つの数値を直接与え、局所 SDE は微小なステップを多数累積してそこに到達します。答えは同じで、記帳の方法が異なるだけです。",
+  "Cosine (VP)": "コサイン（VP）"
+}

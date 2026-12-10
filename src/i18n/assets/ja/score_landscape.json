@@ -1,0 +1,17 @@
+{
+  "Score Function: Arrows Point Uphill": "スコア関数：矢印は上り坂を指す",
+  "Interactive &middot; The Score Function: Arrows Point Uphill on the Density Landscape": "インタラクティブ &middot; スコア関数：矢印は密度地形の上り坂を指す",
+  "The <strong>score</strong> &#x2207;<sub>x</sub>log p<sub>t</sub>(x) is the gradient of the log-density. At each point x, it points toward where the density p<sub>t</sub> is <em>higher</em> &mdash; like an arrow pointing uphill on a landscape. The <span style=\"color:#1e3a5f\"><strong>blue surface</strong></span> is the density p<sub>t</sub>(x) in 2D, viewed as a 3D landscape. The <span style=\"color:#c23616\"><strong>red arrows</strong></span> on the ground plane are the score field. Drag <strong>t</strong> to watch the landscape flatten and the arrows change.": "<strong>スコア</strong> &#x2207;<sub>x</sub>log p<sub>t</sub>(x) は対数密度の勾配です。各点 x において、密度 p<sub>t</sub> がより<em>高い</em>方向 &mdash; 地形の上り坂を指す矢印のように &mdash; を向きます。<span style=\"color:#1e3a5f\"><strong>青い曲面</strong></span>は2次元における密度 p<sub>t</sub>(x) を3次元地形として表したものです。底面上の<span style=\"color:#c23616\"><strong>赤い矢印</strong></span>はスコア場です。<strong>t</strong> をドラッグして、地形が平坦化し矢印が変化する様子を観察してください。",
+  "Interactive · The Score Function: Arrows Point Uphill on the Density Landscape": "インタラクティブ · スコア関数：矢印は密度地形の上り坂を指す",
+  "— like an arrow pointing uphill on a landscape. The": "— 地形の上り坂を指す矢印のように — を向きます。",
+  "noise level t =": "ノイズレベル t =",
+  "(0 = sharp peaks, 1 = flat noise)": "（0 = 鋭いピーク、1 = 平坦なノイズ）",
+  "score arrows": "スコア矢印",
+  "density surface": "密度曲面",
+  "p\\u209C(x) (density landscape)": "pₜ(x)（密度地形）",
+  "\\u2207log p\\u209C(x) (score arrows)": "∇log pₜ(x)（スコア矢印）",
+  "arrows point uphill \\u2192 toward higher density": "矢印は上り坂 → より高い密度の方向を指す",
+  "<strong>Low noise (t \\u2248 0):</strong> The density has sharp, tall peaks at the data modes. Score arrows are <em>strong</em> and point sharply inward toward each peak \\u2014 like steep hillsides. Between peaks, arrows point toward the nearest mode. This is the regime where the score field carries the most information about the data structure.": "<strong>低ノイズ（t ≈ 0）：</strong> 密度はデータモードの位置に鋭く高いピークを持ちます。スコア矢印は<em>強く</em>、各ピークに向かって急激に内向きを指します — 急峻な山腹のようです。ピークの間では、矢印は最も近いモードを指します。これはスコア場がデータ構造に関する最も多くの情報を持つ領域です。",
+  "<strong>High noise (t \\u2248 1):</strong> The density is nearly a flat Gaussian mound. Score arrows are <em>weak</em> and point gently toward the center \\u2014 the landscape is almost flat. The modes have merged. This is why denoising is easy at high noise (just point toward center) but hard at low noise (must resolve multiple peaks).": "<strong>高ノイズ（t ≈ 1）：</strong> 密度はほぼ平坦なガウス型の丘になります。スコア矢印は<em>弱く</em>、中心に向かって緩やかに指します — 地形はほとんど平坦です。モードは融合しています。これが高ノイズではノイズ除去が容易（単に中心を向けばよい）である一方、低ノイズでは困難（複数のピークを解像しなければならない）である理由です。",
+  "<strong>Intermediate noise (t =": "<strong>中程度のノイズ（t ="
+}

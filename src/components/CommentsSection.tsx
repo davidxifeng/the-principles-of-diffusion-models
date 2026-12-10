@@ -83,8 +83,9 @@ function findCommentById(tree: CommentWithReplies[], id: string): CommentWithRep
   }
   return null;
 }
-function formatDate(value: string, locale: 'zh' | 'en') {
-  return new Date(value).toLocaleDateString(locale === 'zh' ? 'zh-CN' : 'en-US', {
+function formatDate(value: string, locale: 'zh' | 'en' | 'ja') {
+  const intlLocale = locale === 'zh' ? 'zh-CN' : locale === 'ja' ? 'ja-JP' : 'en-US';
+  return new Date(value).toLocaleDateString(intlLocale, {
     year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit',
   });
 }
