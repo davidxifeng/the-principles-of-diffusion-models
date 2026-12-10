@@ -1,0 +1,13 @@
+{
+  "ODE vs SDE: Continuity vs Fokker-Planck": "ODE vs SDE: Continuity vs Fokker-Planck",
+  "Interactive · ODE Transport vs SDE Diffusion": "Interactive · ODE Transport vs SDE Diffusion",
+  "Both panels transport particles from noise (t=1) toward data (t=0) using the <strong>same velocity field</strong>. <strong>Left (ODE)</strong>: pure transport, no randomness — density obeys the <em>continuity equation</em>. <strong>Right (SDE)</strong>: same transport <strong>plus Gaussian jitter</strong> at each step — density obeys the <em>Fokker–Planck equation</em>. Watch how the noise term <strong>blurs</strong> the particle cloud. Press <strong>Play</strong>.": "Both panels transport particles from noise (t=1) toward data (t=0) using the <strong>same velocity field</strong>. <strong>Left (ODE)</strong>: pure transport, no randomness — density obeys the <em>continuity equation</em>. <strong>Right (SDE)</strong>: same transport <strong>plus Gaussian jitter</strong> at each step — density obeys the <em>Fokker–Planck equation</em>. Watch how the noise term <strong>blurs</strong> the particle cloud. Press <strong>Play</strong>.",
+  "▶ Play": "▶ Play",
+  "Step →": "Step →",
+  "↺ Reset": "↺ Reset",
+  "Both start from <strong>identical</strong> particles. The ODE cloud stays tight — density only <em>flows</em>. The SDE cloud spreads — the extra ½g²Δp term pushes mass from dense regions into sparse ones. This is the difference between the <strong>continuity equation</strong> (pure transport) and the <strong>Fokker–Planck equation</strong> (transport + diffusion).": "Both start from <strong>identical</strong> particles. The ODE cloud stays tight — density only <em>flows</em>. The SDE cloud spreads — the extra ½g²Δp term pushes mass from dense regions into sparse ones. This is the difference between the <strong>continuity equation</strong> (pure transport) and the <strong>Fokker–Planck equation</strong> (transport + diffusion).",
+  "noise g =": "noise g =",
+  "ODE (continuity equation)": "ODE (continuity equation)",
+  "SDE (Fokker–Planck)": "SDE (Fokker–Planck)",
+  "⏸ Pause": "⏸ Pause"
+}

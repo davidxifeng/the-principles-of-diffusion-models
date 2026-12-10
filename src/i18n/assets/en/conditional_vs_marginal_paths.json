@@ -1,0 +1,17 @@
+{
+  "Conditional vs Marginal Paths": "Conditional vs Marginal Paths",
+  "Interactive · Conditional Paths vs ODE Trajectories": "Interactive · Conditional Paths vs ODE Trajectories",
+  "Data lives at two points <code>x₀ ∈ {−μ, +μ}</code>; noise is <code>ε ~ 𝒩(0,1)</code>. Each <strong style=\"color:#999\">gray line</strong> is a <em>conditional path</em> <code>xₜ = (1−t)x₀ + tε</code> — always perfectly straight. Each <strong style=\"color:#c23616\">red curve</strong> is an <em>ODE trajectory</em> following the <em>marginal</em> velocity <code>v(x,t) = 𝔼[ε−x₀ | xₜ=x]</code> — clearly curved, because the velocity averages over all possible (x₀, ε) pairs. <strong>Click on the right edge (t=1) to launch new ODE trajectories.</strong>": "Data lives at two points <code>x₀ ∈ {−μ, +μ}</code>; noise is <code>ε ~ 𝒩(0,1)</code>. Each <strong style=\"color:#999\">gray line</strong> is a <em>conditional path</em> <code>xₜ = (1−t)x₀ + tε</code> — always perfectly straight. Each <strong style=\"color:#c23616\">red curve</strong> is an <em>ODE trajectory</em> following the <em>marginal</em> velocity <code>v(x,t) = 𝔼[ε−x₀ | xₜ=x]</code> — clearly curved, because the velocity averages over all possible (x₀, ε) pairs. <strong>Click on the right edge (t=1) to launch new ODE trajectories.</strong>",
+  "↺ Reset trajectories": "↺ Reset trajectories",
+  "+ Many trajectories": "+ Many trajectories",
+  "The conditional paths are all straight — by construction. But the <em>ODE trajectories that a sampler actually follows</em> are curved, because the marginal velocity field routes particles nonlinearly toward data modes. This is why <em>linear interpolation ≠ fast sampling</em>: the solver must still trace these curves accurately.": "The conditional paths are all straight — by construction. But the <em>ODE trajectories that a sampler actually follows</em> are curved, because the marginal velocity field routes particles nonlinearly toward data modes. This is why <em>linear interpolation ≠ fast sampling</em>: the solver must still trace these curves accurately.",
+  "Legend": "Legend",
+  "conditional path (straight)": "conditional path (straight)",
+  "ODE trajectory (curved!)": "ODE trajectory (curved!)",
+  "Data separation μ =": "Data separation μ =",
+  "t=0 (left) = data": "t=0 (left) = data",
+  "t=1 (right) = noise": "t=1 (right) = noise",
+  "ODE goes right→left (sampling)": "ODE goes right→left (sampling)",
+  "t (time)": "t (time)",
+  "x (position)": "x (position)"
+}

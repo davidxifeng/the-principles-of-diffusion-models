@@ -1,0 +1,13 @@
+{
+  "ODE vs SDE: Continuity vs Fokker-Planck": "ODE 对比 SDE：连续性方程 vs 福克–普朗克方程",
+  "Interactive · ODE Transport vs SDE Diffusion": "交互式 · ODE 输运 vs SDE 扩散",
+  "Both panels transport particles from noise (t=1) toward data (t=0) using the <strong>same velocity field</strong>. <strong>Left (ODE)</strong>: pure transport, no randomness — density obeys the <em>continuity equation</em>. <strong>Right (SDE)</strong>: same transport <strong>plus Gaussian jitter</strong> at each step — density obeys the <em>Fokker–Planck equation</em>. Watch how the noise term <strong>blurs</strong> the particle cloud. Press <strong>Play</strong>.": "两个面板都使用<strong>同一个速度场</strong>，将粒子从噪声（t=1）输运至数据（t=0）。<strong>左侧（ODE）</strong>：纯输运，无随机性——密度满足<em>连续性方程</em>。<strong>右侧（SDE）</strong>：同样的输运<strong>加上</strong>每步的高斯抖动——密度满足<em>福克–普朗克方程</em>。观察噪声项如何<strong>模糊</strong>粒子云。点击<strong>播放</strong>。",
+  "▶ Play": "▶ 播放",
+  "Step →": "步数 →",
+  "↺ Reset": "↺ 重置",
+  "Both start from <strong>identical</strong> particles. The ODE cloud stays tight — density only <em>flows</em>. The SDE cloud spreads — the extra ½g²Δp term pushes mass from dense regions into sparse ones. This is the difference between the <strong>continuity equation</strong> (pure transport) and the <strong>Fokker–Planck equation</strong> (transport + diffusion).": "两者从<strong>完全相同</strong>的粒子出发。ODE 粒子云保持紧凑——密度只<em>流动</em>。SDE 粒子云扩散开来——额外的 ½g²Δp 项将概率质量从稠密区域推向稀疏区域。这正是<strong>连续性方程</strong>（纯输运）与<strong>福克–普朗克方程</strong>（输运 + 扩散）的区别。",
+  "noise g =": "噪声 g =",
+  "ODE (continuity equation)": "ODE（连续性方程）",
+  "SDE (Fokker–Planck)": "SDE（福克–普朗克方程）",
+  "⏸ Pause": "⏸ 暂停"
+}

@@ -1,0 +1,2523 @@
+[
+  {
+    "type": "section",
+    "children": [
+      {
+        "type": "paragraph",
+        "id": "p_001",
+        "className": "text-lg leading-relaxed text-slate-700 dark:text-slate-300"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_002",
+        "className": "text-lg leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockquote",
+        "id": "q_003",
+        "className": "border-l-4 border-orange-400 dark:border-orange-300 pl-6 italic text-xl text-slate-700 dark:text-slate-300 my-6"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_004",
+        "className": "text-lg leading-relaxed text-slate-700 dark:text-slate-300"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_005",
+        "className": "text-lg leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_006",
+        "className": "text-lg leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_007",
+        "className": "text-lg leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      }
+    ]
+  },
+  {
+    "type": "section",
+    "children": [
+      {
+        "type": "heading",
+        "id": "h2_008",
+        "level": 2,
+        "anchorId": "i-a-systematic-tour-of-diffusion-models",
+        "className": "text-3xl font-bold text-slate-900 dark:text-white mt-12 mb-6"
+      },
+      {
+        "type": "heading",
+        "id": "h3_009",
+        "level": 3,
+        "anchorId": "the-generative-goal",
+        "className": "text-2xl font-semibold text-slate-800 dark:text-slate-100 mt-8 mb-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_010",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_011",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_012",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "image",
+        "src": "/assets/dgm-learning.svg",
+        "altId": "img_013",
+        "imgClassName": "block w-full h-auto",
+        "wrapperClassName": "mb-3"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_014",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_015",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "links": [
+          {
+            "href": "https://arxiv.org/pdf/2510.21890#page=20",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "className": "text-orange-500 hover:text-orange-600 underline underline-offset-2"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_016",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "className": "space-y-4 my-6 list-disc list-inside",
+        "items": [
+          {
+            "type": "li",
+            "id": "li_017",
+            "className": "leading-relaxed text-slate-700 dark:text-slate-300"
+          },
+          {
+            "type": "image",
+            "src": "/assets/vdm-forward.svg",
+            "altId": "img_018",
+            "imgClassName": "block w-full h-auto",
+            "wrapperClassName": "mb-3"
+          },
+          {
+            "type": "li",
+            "id": "li_019",
+            "className": "leading-relaxed text-slate-700 dark:text-slate-300"
+          },
+          {
+            "type": "image",
+            "src": "/assets/vdm-backward.svg",
+            "altId": "img_020",
+            "imgClassName": "block w-full h-auto",
+            "wrapperClassName": "mb-3"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_021",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "t = 0",
+          "t"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_022",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_023",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_0",
+          "\\mathbf{x}_t",
+          "t"
+        ]
+      },
+      {
+        "type": "heading",
+        "id": "h3_024",
+        "level": 3,
+        "anchorId": "forward-process",
+        "className": "text-2xl font-semibold text-slate-800 dark:text-slate-100 mt-8 mb-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_025",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_026",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_0 \\in \\mathbb{R}^D",
+          "p_{\\text{data}}",
+          "\\mathbf{x}_0",
+          "\\mathbf{x}_t"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "p(\\mathbf{x}_t \\mid \\mathbf{x}_0) = \\mathcal{N}\\bigl(\\mathbf{x}_t;\\,\\alpha_t\\,\\mathbf{x}_0,\\;\\sigma_t^2\\,\\mathbf{I}\\bigr),"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_027",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\alpha_t",
+          "\\sigma_t",
+          "t",
+          "\\mathbf{I}"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\boldsymbol{\\epsilon} \\sim \\mathcal{N}(\\mathbf{0}, \\mathbf{I}), \\qquad \\mathbf{x}_t = \\alpha_t \\mathbf{x}_0 + \\sigma_t \\boldsymbol{\\epsilon}."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_028",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\alpha_t",
+          "t",
+          "\\sigma_t"
+        ]
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "className": "space-y-2 my-4 list-disc list-inside",
+        "items": [
+          {
+            "type": "li",
+            "id": "li_029",
+            "className": "leading-relaxed text-slate-700 dark:text-slate-300",
+            "math": [
+              "t",
+              "\\alpha_t \\approx 1",
+              "\\sigma_t \\approx 0",
+              "\\mathbf{x}_t",
+              "\\mathbf{x}_0"
+            ]
+          },
+          {
+            "type": "li",
+            "id": "li_030",
+            "className": "leading-relaxed text-slate-700 dark:text-slate-300",
+            "math": [
+              "t",
+              "\\alpha_t \\approx 0",
+              "\\sigma_t",
+              "\\mathbf{x}_t"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_031",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "(\\alpha_t, \\sigma_t)"
+        ]
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "className": "space-y-4 my-4 list-disc list-inside",
+        "items": [
+          {
+            "type": "li",
+            "id": "li_032",
+            "className": "leading-relaxed text-slate-700 dark:text-slate-300",
+            "math": [
+              "\\alpha_t^2 + \\sigma_t^2 = 1",
+              "t",
+              "\\mathbf{x}_t",
+              "\\beta",
+              "\\beta(t)"
+            ],
+            "blockMath": [
+              "\\alpha_t = \\exp\\!\\left(-\\frac{1}{2}\\int_0^t \\beta(s)\\,\\mathrm{d}s\\right),",
+              "\\alpha_t = \\cos\\!\\left(\\frac{\\pi t}{2}\\right), \\qquad \\sigma_t = \\sin\\!\\left(\\frac{\\pi t}{2}\\right)."
+            ]
+          },
+          {
+            "type": "li",
+            "id": "li_033",
+            "className": "leading-relaxed text-slate-700 dark:text-slate-300",
+            "math": [
+              "\\alpha_t = 1",
+              "\\sigma_t",
+              "\\sigma_t = t"
+            ],
+            "blockMath": [
+              "\\mathbf{x}_t = \\mathbf{x}_0 + t\\,\\boldsymbol{\\epsilon}."
+            ]
+          },
+          {
+            "type": "li",
+            "id": "li_034",
+            "className": "leading-relaxed text-slate-700 dark:text-slate-300",
+            "blockMath": [
+              "\\alpha_t = 1 - t, \\qquad \\sigma_t = t,",
+              "\\mathbf{x}_t = (1-t)\\mathbf{x}_0 + t\\,\\boldsymbol{\\epsilon}."
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_035",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_t = \\alpha_t \\mathbf{x}_0 + \\sigma_t \\boldsymbol{\\epsilon}",
+          "(\\alpha_t, \\sigma_t)"
+        ]
+      },
+      {
+        "type": "interactive",
+        "panelId": "interactive-noise-schedule-explorer",
+        "titleId": "panel_036",
+        "src": "/assets/noise_schedule_explorer.html",
+        "height": 820
+      },
+      {
+        "type": "paragraph",
+        "id": "p_037",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockMath",
+        "math": "p_t(\\mathbf{x}):= \\int p(\\mathbf{x}_t \\mid \\mathbf{x}_0) p_{\\text{data}}(\\mathbf{x}_0) \\mathrm{d} \\mathbf{x}_0."
+      },
+      {
+        "type": "heading",
+        "id": "h3_038",
+        "level": 3,
+        "anchorId": "reverse-process",
+        "className": "text-2xl font-semibold text-slate-800 dark:text-slate-100 mt-8 mb-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_039",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "className": "list-decimal list-inside space-y-2 my-4",
+        "items": [
+          {
+            "type": "li",
+            "id": "li_040",
+            "className": "leading-relaxed text-slate-700 dark:text-slate-300",
+            "math": [
+              "(\\mathbf{x}_t, t)"
+            ]
+          },
+          {
+            "type": "li",
+            "id": "li_041",
+            "className": "leading-relaxed text-slate-700 dark:text-slate-300"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_042",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "className": "space-y-2 my-4 list-disc list-inside",
+        "items": [
+          {
+            "type": "li",
+            "id": "li_043",
+            "className": "leading-relaxed text-slate-700 dark:text-slate-300"
+          },
+          {
+            "type": "li",
+            "id": "li_044",
+            "className": "leading-relaxed text-slate-700 dark:text-slate-300",
+            "math": [
+              "t"
+            ]
+          },
+          {
+            "type": "li",
+            "id": "li_045",
+            "className": "leading-relaxed text-slate-700 dark:text-slate-300",
+            "math": [
+              "t"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "id": "h4_046",
+        "level": 4,
+        "anchorId": "variational-based-methods-eg-ddpm-predicting-the-reverse-step-via-noise-or-mean",
+        "className": "text-xl font-semibold text-slate-800 dark:text-slate-100 mt-6 mb-3"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_047",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_048",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "t = 0, 1, \\dots, T",
+          "\\mathbf{x}_T"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_049",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockMath",
+        "math": "p(\\mathbf{x}_{t-1} \\mid \\mathbf{x}_t), \\quad t = T, T-1, \\dots, 1,"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_050",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_T \\sim \\mathcal{N}(\\mathbf{0}, \\mathbf{I})"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbf{x}_T \\to \\mathbf{x}_{T-1} \\to \\cdots \\to \\mathbf{x}_0,"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_051",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_0"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_052",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "p_\\theta(\\mathbf{x}_{t-1}\\mid \\mathbf{x}_t)"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbb{E}_{p_t(\\mathbf{x}_t)} \\big[ \\mathcal{D}_{\\mathrm{KL}}\\big(p(\\mathbf{x}_{t-1}\\mid \\mathbf{x}_t)\\,\\|\\,p_\\theta(\\mathbf{x}_{t-1}\\mid \\mathbf{x}_t)\\big) \\big]."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_053",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "p(\\mathbf{x}_{t-1}\\mid \\mathbf{x}_t)",
+          "\\mathbf{x}_t"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "p(\\mathbf{x}_{t-1}\\mid \\mathbf{x}_t) = \\int p(\\mathbf{x}_{t-1}\\mid \\mathbf{x}_t,\\mathbf{x}_0)\\,p_{\\text{data}}(\\mathbf{x}_0)\\mathrm{d}\\mathbf{x}_0."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_054",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_055",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_0",
+          "p(\\mathbf{x}_{t-1}\\mid \\mathbf{x}_t, \\mathbf{x}_0)"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_056",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbb{E}_{p_t(\\mathbf{x}_t)}\\!\\big[ \\mathcal{D}_{\\mathrm{KL}}(p(\\mathbf{x}_{t-1}\\mid \\mathbf{x}_t)\\,\\|\\,p_\\theta(\\mathbf{x}_{t-1}\\mid \\mathbf{x}_t)) \\big] = \\mathbb{E}_{p_{\\text{data}}(\\mathbf{x}_0)}\\mathbb{E}_{p(\\mathbf{x}_t\\mid \\mathbf{x}_0)} \\big[ \\mathcal{D}_{\\mathrm{KL}}(p(\\mathbf{x}_{t-1}\\mid \\mathbf{x}_t,\\mathbf{x}_0)\\,\\|\\,p_\\theta(\\mathbf{x}_{t-1}\\mid \\mathbf{x}_t)) \\big] + C,",
+        "wrapperClassName": "bg-orange-50 dark:bg-slate-800 border-2 border-orange-100 dark:border-slate-600 rounded-lg p-6 my-6 overflow-x-auto"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_057",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300",
+        "math": [
+          "C",
+          "\\theta"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_058",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "p(\\mathbf{x}_{t-1}\\mid \\mathbf{x}_t)",
+          "p(\\mathbf{x}_{t-1}\\mid \\mathbf{x}_t,\\mathbf{x}_0)",
+          "\\mathbf{x}_0"
+        ]
+      },
+      {
+        "type": "interactive",
+        "panelId": "interactive-ddpm-conditional-trick",
+        "titleId": "panel_059",
+        "src": "/assets/ddpm_conditional_trick.html",
+        "height": 580
+      },
+      {
+        "type": "paragraph",
+        "id": "p_060",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_0"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_061",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockMath",
+        "math": "p_\\theta(\\mathbf{x}_{t-1}\\mid \\mathbf{x}_t) := \\mathcal{N}\\!\\big(\\boldsymbol{\\mu}_\\theta(\\mathbf{x}_t,t),\\,\\tilde{\\sigma}_t^2\\mathbf{I}\\big)."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_062",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\tilde{\\sigma}_t^2",
+          "\\boldsymbol{\\mu}_\\theta(\\mathbf{x}_t,t)"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_063",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_0"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbf{x}_t=\\alpha_t\\mathbf{x}_0+\\sigma_t\\boldsymbol{\\epsilon}, \\qquad \\boldsymbol{\\epsilon}\\sim\\mathcal{N}(\\mathbf{0},\\mathbf{I}),"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_064",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_t",
+          "\\mathbf{x}_0",
+          "\\mathbf{x}_0"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_065",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_t",
+          "\\mathbf{x}_0",
+          "\\boldsymbol{\\epsilon}",
+          "\\mathbf{x}_0",
+          "\\boldsymbol{\\epsilon}"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_066",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\boldsymbol{\\epsilon}_\\theta(\\mathbf{x}_t,t)"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\widehat{\\mathbf{x}}_0 = \\frac{\\mathbf{x}_t-\\sigma_t\\,\\boldsymbol{\\epsilon}_\\theta(\\mathbf{x}_t,t)}{\\alpha_t}."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_067",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockMath",
+        "math": "\\boldsymbol{\\mu}_\\theta(\\mathbf{x}_t,t) := \\tilde{\\boldsymbol{\\mu}}_t\\!\\big(\\mathbf{x}_t,\\widehat{\\mathbf{x}}_0\\big)."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_068",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_0",
+          "\\widehat{\\mathbf{x}}_0",
+          "\\widehat{\\mathbf{x}}_0"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_069",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\boldsymbol{\\epsilon}_\\theta(\\mathbf{x}_t,t)"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathcal{L}_{\\text{variational}}(\\theta) = \\mathbb{E}_{t,\\,\\mathbf{x}_0,\\,\\boldsymbol{\\epsilon}} \\Big[ \\lambda(t)\\, \\big\\| \\boldsymbol{\\epsilon}_\\theta(\\mathbf{x}_t,t)-\\boldsymbol{\\epsilon} \\big\\|_2^2 \\Big],"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_070",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\lambda(t)"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_071",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_t",
+          "t"
+        ]
+      },
+      {
+        "type": "interactive",
+        "panelId": "interactive-ddpm-prediction-equivalences",
+        "titleId": "panel_072",
+        "src": "/assets/ddpm_prediction_equiv.html",
+        "height": 580
+      },
+      {
+        "type": "paragraph",
+        "id": "p_073",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "p_T",
+          "\\mathcal{N}(\\mathbf{0},\\mathbf{I})",
+          "\\boldsymbol{\\epsilon}_\\theta(\\mathbf{x}_t,t)",
+          "\\widehat{\\mathbf{x}}_0",
+          "\\boldsymbol{\\mu}_\\theta(\\mathbf{x}_t,t)",
+          "\\mathbf{x}_{t-1}",
+          "t=T",
+          "t=1",
+          "\\mathbf{x}_0"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_074",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_075",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "links": [
+          {
+            "href": "https://arxiv.org/pdf/2510.21890#page=37",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "className": "text-orange-500 hover:text-orange-600 underline underline-offset-2"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "id": "h4_076",
+        "level": 4,
+        "anchorId": "score-based-methods-predict-the-score",
+        "className": "text-xl font-semibold text-slate-800 dark:text-slate-100 mt-6 mb-3"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_077",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300",
+        "math": [
+          "\\mathbf{x}_t",
+          "t"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\nabla_{\\mathbf{x}}\\log p_t(\\mathbf{x}),"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_078",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "p_t",
+          "t",
+          "\\mathbf{x}",
+          "p_t"
+        ]
+      },
+      {
+        "type": "interactive",
+        "panelId": "interactive-score-landscape",
+        "titleId": "panel_079",
+        "src": "/assets/score_landscape.html",
+        "height": 580
+      },
+      {
+        "type": "paragraph",
+        "id": "p_080",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_t=\\alpha_t\\mathbf{x}_0+\\sigma_t\\boldsymbol{\\epsilon}",
+          "t",
+          "\\alpha_t",
+          "\\sigma_t"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_081",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathrm{d}t"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbf{x}_{t+\\mathrm{d}t} \\approx \\mathbf{x}_t + f(t)\\mathbf{x}_t\\,\\mathrm{d}t + g(t)\\sqrt{\\mathrm{d}t}\\,\\mathbf{z}, \\qquad \\mathbf{z}\\sim\\mathcal{N}(\\mathbf{0},\\mathbf{I})."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_082",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "f(t)",
+          "g(t)",
+          "f(t)",
+          "g(t)",
+          "\\alpha_t",
+          "\\sigma_t"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "f(t)=\\frac{\\mathrm{d}}{\\mathrm{d}t}\\log\\alpha_t=\\frac{\\dot{\\alpha}_t}{\\alpha_t}, \\qquad g^2(t)=\\frac{\\mathrm{d}}{\\mathrm{d}t}\\sigma_t^2-2f(t)\\sigma_t^2."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_083",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathrm{d}\\mathbf{x}_t = f(t)\\mathbf{x}_t\\,\\mathrm{d}t + g(t)\\,\\mathrm{d}\\mathbf{w}_t,"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_084",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{w}_t",
+          "\\Delta t",
+          "\\mathbf{w}_{t+\\Delta t}-\\mathbf{w}_t \\sim \\mathcal{N}(\\mathbf{0},\\, \\Delta t\\,\\mathbf{I})"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_085",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_t=\\alpha_t\\mathbf{x}_0+\\sigma_t\\boldsymbol{\\epsilon}",
+          "t"
+        ]
+      },
+      {
+        "type": "interactive",
+        "panelId": "interactive-global-vs-local-view",
+        "titleId": "panel_086",
+        "src": "/assets/score_global_vs_local.html",
+        "height": 580
+      },
+      {
+        "type": "paragraph",
+        "id": "p_087",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "p_t"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathrm{d}\\mathbf{x}_t = \\Big[ f(t)\\mathbf{x}_t - g^2(t)\\,\\nabla_{\\mathbf{x}}\\log p_t(\\mathbf{x}_t) \\Big]\\mathrm{d}t + g(t)\\,\\mathrm{d}\\bar{\\mathbf{w}}_t."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_088",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\nabla_{\\mathbf{x}}\\log p_t(\\mathbf{x}_t)",
+          "p_t"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_089",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "p_t",
+          "p(\\mathbf{x}_t\\mid \\mathbf{x}_0)"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\nabla_{\\mathbf{x}_t}\\log p(\\mathbf{x}_t\\mid \\mathbf{x}_0) = -\\frac{1}{\\sigma_t^2}\\bigl(\\mathbf{x}_t-\\alpha_t\\mathbf{x}_0\\bigr)."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_090",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_t=\\alpha_t\\mathbf{x}_0+\\sigma_t\\boldsymbol{\\epsilon}",
+          "-\\frac{1}{\\sigma_t}\\boldsymbol{\\epsilon}"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_091",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_0",
+          "t",
+          "\\boldsymbol{\\epsilon}\\sim\\mathcal{N}(\\mathbf{0},\\mathbf{I})",
+          "\\mathbf{x}_t"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathcal{L}_{\\text{score}}(\\theta) = \\mathbb{E}_{t,\\,\\mathbf{x}_0,\\,\\boldsymbol{\\epsilon}} \\Big[ \\lambda(t)\\, \\big\\| \\mathbf{s}_\\theta(\\mathbf{x}_t,t) +\\frac{1}{\\sigma_t^2}\\bigl(\\mathbf{x}_t-\\alpha_t\\mathbf{x}_0\\bigr) \\big\\|_2^2 \\Big]."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_092",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\nabla_{\\mathbf{x}_t}\\log p_t(\\mathbf{x}_t)",
+          "\\nabla_{\\mathbf{x}_t}\\log p(\\mathbf{x}_t\\mid \\mathbf{x}_0)",
+          "C",
+          "\\theta"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbb{E}_{t}\\,\\mathbb{E}_{\\mathbf{x}_t\\sim p_t} \\Big[ \\lambda(t)\\, \\big\\| \\mathbf{s}_\\theta(\\mathbf{x}_t,t) - \\nabla_{\\mathbf{x}_t}\\log p_t(\\mathbf{x}_t) \\big\\|_2^2 \\Big] = \\mathbb{E}_{t}\\,\\mathbb{E}_{\\mathbf{x}_0\\sim p_{\\text{data}}}\\,\\mathbb{E}_{\\mathbf{x}_t\\sim p(\\cdot\\mid \\mathbf{x}_0)} \\Big[ \\lambda(t)\\, \\big\\| \\mathbf{s}_\\theta(\\mathbf{x}_t,t) -\\nabla_{\\mathbf{x}_t}\\log p_t(\\mathbf{x}_t\\mid \\mathbf{x}_0) \\big\\|_2^2 \\Big] + C.",
+        "wrapperClassName": "bg-orange-50 dark:bg-slate-800 border-2 border-orange-100 dark:border-slate-600 rounded-lg p-6 my-6 overflow-x-auto"
+      },
+      {
+        "type": "interactive",
+        "panelId": "interactive-denoising-score-matching",
+        "titleId": "panel_093",
+        "src": "/assets/denoising_score_matching.html",
+        "height": 820
+      },
+      {
+        "type": "paragraph",
+        "id": "p_094",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{s}_\\theta"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\frac{\\mathrm{d}\\mathbf{x}(t)}{\\mathrm{d}t} = f(t)\\mathbf{x}(t) -\\frac{1}{2}g^2(t)\\mathbf{s}_\\theta(\\mathbf{x}(t),t)."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_095",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_T\\sim p_{\\text{prior}}",
+          "t=T",
+          "t=0",
+          "\\mathbf{x}_0"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_096",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "t",
+          "p_t",
+          "1/2"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_097",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "p_t",
+          "p_t",
+          "p_t"
+        ]
+      },
+      {
+        "type": "interactive",
+        "panelId": "interactive-three-dynamics",
+        "titleId": "panel_098",
+        "src": "/assets/score_sde_three_dynamics.html",
+        "height": 580
+      },
+      {
+        "type": "paragraph",
+        "id": "p_099",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_100",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_101",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_102",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "links": [
+          {
+            "href": "https://arxiv.org/pdf/2510.21890#page=61",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "className": "text-orange-500 hover:text-orange-600 underline underline-offset-2"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2510.21890#page=91",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "className": "text-orange-500 hover:text-orange-600 underline underline-offset-2"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "id": "h4_103",
+        "level": 4,
+        "anchorId": "flow-based-method-eg-flow-matching-predict-the-velocity",
+        "className": "text-xl font-semibold text-slate-800 dark:text-slate-100 mt-6 mb-3"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_104",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300",
+        "math": [
+          "\\mathbf{s}_\\theta(\\mathbf{x},t)",
+          "t"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_105",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_t=\\alpha_t\\mathbf{x}_0+\\sigma_t\\boldsymbol{\\epsilon}",
+          "\\boldsymbol{\\epsilon}\\sim\\mathcal{N}(\\mathbf{0},\\mathbf{I})",
+          "t"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbf{v}^{\\text{cond}}(\\mathbf{x}_t,t) := \\dot{\\mathbf{x}}_t = \\dot{\\alpha}_t\\,\\mathbf{x}_0+\\dot{\\sigma}_t\\,\\boldsymbol{\\epsilon}."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_106",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "p_t",
+          "\\mathbf{x}_0"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_107",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_0,t,\\boldsymbol{\\epsilon}",
+          "\\mathbf{x}_t",
+          "\\mathbf{v}_\\theta(\\mathbf{x}_t,t)",
+          "\\dot{\\alpha}_t\\mathbf{x}_0+\\dot{\\sigma}_t\\boldsymbol{\\epsilon}"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathcal{L}_{\\text{FM}}(\\theta) = \\mathbb{E}_{t,\\,\\mathbf{x}_0,\\,\\boldsymbol{\\epsilon}} \\Big[ \\lambda(t)\\, \\big\\| \\mathbf{v}_\\theta(\\mathbf{x}_t,t) - (\\dot{\\alpha}_t\\,\\mathbf{x}_0+\\dot{\\sigma}_t\\,\\boldsymbol{\\epsilon}) \\big\\|_2^2 \\Big]."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_108",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_t",
+          "t",
+          "\\mathbf{x}_0",
+          "\\mathbf{x}_t",
+          "\\mathbf{v}^{\\text{cond}}(\\mathbf{x}_t,t)",
+          "\\mathbf{x}_t",
+          "\\mathbf{x}_t",
+          "p_t"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbf{v}(\\mathbf{x}, t) := \\mathbb{E}\\!\\left[\\mathbf{v}^{\\text{cond}}(\\mathbf{x}_t, t)\\,\\middle|\\,\\mathbf{x}_t=\\mathbf{x}\\right], \\qquad \\mathbf{x}_t\\sim p_t."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_109",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "C",
+          "\\theta"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbb{E}_{t}\\,\\mathbb{E}_{\\mathbf{x}_t\\sim p_t} \\Big[ \\lambda(t)\\, \\big\\| \\mathbf{v}_\\theta(\\mathbf{x}_t,t)-\\mathbf{v}(\\mathbf{x}, t) \\big\\|_2^2 \\Big] = \\mathbb{E}_{t,\\,\\mathbf{x}_0,\\,\\boldsymbol{\\epsilon}} \\Big[ \\lambda(t)\\, \\big\\| \\mathbf{v}_\\theta(\\mathbf{x}_t,t)-\\mathbf{v}^{\\text{cond}}(\\mathbf{x}_t,t) \\big\\|_2^2 \\Big] + C.",
+        "wrapperClassName": "bg-orange-50 dark:bg-slate-800 border-2 border-orange-100 dark:border-slate-600 rounded-lg p-6 my-6 overflow-x-auto"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_110",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\theta"
+        ]
+      },
+      {
+        "type": "interactive",
+        "panelId": "interactive-conditional-vs-marginal-velocity-fields",
+        "titleId": "panel_111",
+        "src": "/assets/conditional_vs_marginal_flow_matching_velocity.html",
+        "height": 820
+      },
+      {
+        "type": "paragraph",
+        "id": "p_112",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_t = (1-t)\\,\\mathbf{x}_0 + t\\,\\boldsymbol{\\epsilon}",
+          "(\\mathbf{x}_0, \\boldsymbol{\\epsilon})",
+          "\\boldsymbol{\\epsilon} - \\mathbf{x}_0",
+          "\\mathbf{x}_0",
+          "\\boldsymbol{\\epsilon}"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_113",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{v}(\\mathbf{x},t)",
+          "(\\mathbf{x},t)",
+          "(\\mathbf{x}_0, \\boldsymbol{\\epsilon})",
+          "\\mathbf{x}",
+          "t"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbf{v}(\\mathbf{x},t) = \\mathbb{E}\\!\\left[\\boldsymbol{\\epsilon}-\\mathbf{x}_0 \\;\\middle|\\; \\mathbf{x}_t = \\mathbf{x}\\right]."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_114",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}",
+          "t",
+          "\\mathbf{v}"
+        ]
+      },
+      {
+        "type": "interactive",
+        "panelId": "interactive-conditional-vs-marginal-paths",
+        "titleId": "panel_115",
+        "src": "/assets/conditional_vs_marginal_paths.html",
+        "height": 620
+      },
+      {
+        "type": "paragraph",
+        "id": "p_116",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_117",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_T\\sim\\mathcal{N}(\\mathbf{0},\\mathbf{I})"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\frac{\\mathrm{d}\\mathbf{x}(t)}{\\mathrm{d}t}=\\mathbf{v}_\\theta(\\mathbf{x}(t),t), \\qquad t:T\\to 0,"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_118",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_0"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_119",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "links": [
+          {
+            "href": "https://arxiv.org/pdf/2510.21890#page=132",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "className": "text-orange-500 hover:text-orange-600 underline underline-offset-2"
+          }
+        ]
+      },
+      {
+        "type": "image",
+        "src": "/assets/continuous_ode.svg",
+        "altId": "img_120",
+        "imgClassName": "block w-full h-auto",
+        "wrapperClassName": "mb-3"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_121",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "t",
+          "t-\\Delta t"
+        ]
+      },
+      {
+        "type": "callout",
+        "className": "mt-4 mb-4 border-l-4 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40 pl-4 py-3 rounded-r",
+        "children": [
+          {
+            "type": "heading",
+            "id": "h5_122",
+            "level": 5,
+            "anchorId": "euler-ddim-style-step",
+            "className": "text-lg font-semibold text-slate-800 dark:text-slate-100 mb-2"
+          },
+          {
+            "type": "paragraph",
+            "id": "p_123",
+            "className": "leading-relaxed text-slate-700 dark:text-slate-300"
+          },
+          {
+            "type": "blockMath",
+            "math": "\\mathbf{x}_{t-\\Delta t} = \\mathbf{x}_t -\\Delta t\\,\\mathbf{v}_\\theta(\\mathbf{x}_t,t).",
+            "wrapperClassName": "mt-3"
+          },
+          {
+            "type": "paragraph",
+            "id": "p_124",
+            "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-3"
+          },
+          {
+            "type": "blockMath",
+            "math": "\\mathbf{x}_{t-\\Delta t} = \\frac{\\alpha_{t-\\Delta t}}{\\alpha_t}\\mathbf{x}_t + \\alpha_{t-\\Delta t} \\left( \\frac{\\sigma_{t-\\Delta t}}{\\alpha_{t-\\Delta t}} - \\frac{\\sigma_t}{\\alpha_t} \\right) \\boldsymbol{\\epsilon}_\\theta(\\mathbf{x}_t,t).",
+            "wrapperClassName": "mt-3"
+          },
+          {
+            "type": "paragraph",
+            "id": "p_125",
+            "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-3"
+          }
+        ]
+      },
+      {
+        "type": "callout",
+        "className": "mt-4 mb-4 border-l-4 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40 pl-4 py-3 rounded-r",
+        "children": [
+          {
+            "type": "heading",
+            "id": "h5_126",
+            "level": 5,
+            "anchorId": "heun-2nd-order-dpm-solver-style-step",
+            "className": "text-lg font-semibold text-slate-800 dark:text-slate-100 mb-2"
+          },
+          {
+            "type": "paragraph",
+            "id": "p_127",
+            "className": "leading-relaxed text-slate-700 dark:text-slate-300"
+          },
+          {
+            "type": "paragraph",
+            "id": "p_128",
+            "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-3"
+          },
+          {
+            "type": "blockMath",
+            "math": "\\tilde{\\mathbf{x}}_{t-\\Delta t} = \\mathbf{x}_t-\\Delta t\\,\\mathbf{v}_\\theta(\\mathbf{x}_t,t).",
+            "wrapperClassName": "mt-2"
+          },
+          {
+            "type": "paragraph",
+            "id": "p_129",
+            "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-3"
+          },
+          {
+            "type": "blockMath",
+            "math": "\\mathbf{x}_{t-\\Delta t} = \\mathbf{x}_t -\\frac{\\Delta t}{2}\\Big( \\mathbf{v}_\\theta(\\mathbf{x}_t,t) + \\mathbf{v}_\\theta(\\tilde{\\mathbf{x}}_{t-\\Delta t},\\,t-\\Delta t) \\Big).",
+            "wrapperClassName": "mt-2"
+          },
+          {
+            "type": "paragraph",
+            "id": "p_130",
+            "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-3"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_131",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "t=T",
+          "t=0",
+          "\\mathbf{x}_0"
+        ]
+      },
+      {
+        "type": "interactive",
+        "panelId": "interactive-euler-vs-heun-solver",
+        "titleId": "panel_132",
+        "src": "/assets/euler_vs_heun_solver.html",
+        "height": 560
+      },
+      {
+        "type": "paragraph",
+        "id": "p_133",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "links": [
+          {
+            "href": "https://arxiv.org/pdf/2510.21890#page=231",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "className": "text-orange-500 hover:text-orange-600 underline underline-offset-2"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2510.21890#page=259",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "className": "text-orange-500 hover:text-orange-600 underline underline-offset-2"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "id": "h4_134",
+        "level": 4,
+        "anchorId": "three-lenses-on-the-same-diffusion-path",
+        "className": "text-xl font-semibold text-slate-800 dark:text-slate-100 mt-6 mb-3"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_135",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300"
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbf{x}_t = \\alpha_t \\mathbf{x}_0 + \\sigma_t \\boldsymbol{\\epsilon},"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_136",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_t",
+          "\\mathbf{x}_0",
+          "p_t"
+        ]
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "className": "list-disc list-inside space-y-2 my-4",
+        "items": [
+          {
+            "type": "li",
+            "id": "li_137",
+            "className": "leading-relaxed text-slate-700 dark:text-slate-300"
+          },
+          {
+            "type": "li",
+            "id": "li_138",
+            "className": "leading-relaxed text-slate-700 dark:text-slate-300",
+            "math": [
+              "p_t"
+            ]
+          },
+          {
+            "type": "li",
+            "id": "li_139",
+            "className": "leading-relaxed text-slate-700 dark:text-slate-300"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_140",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "p(\\mathbf{x}_t\\mid \\mathbf{x}_0)"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_141",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}",
+          "\\boldsymbol{\\epsilon}",
+          "\\mathbf{x}_t=\\alpha_t\\mathbf{x}_0+\\sigma_t\\boldsymbol{\\epsilon}",
+          "\\mathbf{x}_0",
+          "\\boldsymbol{\\epsilon}"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_142",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "p_t",
+          "p_t"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbf{v}(\\mathbf{x},t)=f(t)\\mathbf{x}-\\frac{1}{2}g^2(t)\\mathbf{s}(\\mathbf{x},t)."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_143",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "interactive",
+        "panelId": "interactive-four-prediction-parameterizations",
+        "titleId": "panel_144",
+        "src": "/assets/four_predictions.html",
+        "height": 580
+      },
+      {
+        "type": "paragraph",
+        "id": "p_145",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "links": [
+          {
+            "href": "https://arxiv.org/pdf/2510.21890#page=172",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "className": "text-orange-500 hover:text-orange-600 underline underline-offset-2"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_146",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "p_t"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "section",
+    "children": [
+      {
+        "type": "heading",
+        "id": "h2_147",
+        "level": 2,
+        "anchorId": "ii-change-of-variable-formulas",
+        "className": "text-3xl font-bold text-slate-900 dark:text-white mt-12 mb-6 border-t pt-8 border-slate-200 dark:border-slate-700"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_148",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_149",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockquote",
+        "id": "q_150",
+        "className": "border-l-4 border-orange-400 dark:border-orange-300 pl-6 italic text-lg text-slate-700 dark:text-slate-300 my-6"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_151",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300"
+      },
+      {
+        "type": "heading",
+        "id": "h3_152",
+        "level": 3,
+        "anchorId": "the-intuition-a-particle-cloud",
+        "className": "text-2xl font-semibold text-slate-800 dark:text-slate-100 mt-8 mb-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_153",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300",
+        "math": [
+          "\\mathbf{x}\\in\\mathbb{R}^D"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_154",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_155",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "heading",
+        "id": "h3_156",
+        "level": 3,
+        "anchorId": "the-math-we-already-know",
+        "className": "text-2xl font-semibold text-slate-800 dark:text-slate-100 mt-8 mb-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_157",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300"
+      },
+      {
+        "type": "heading",
+        "id": "h4_158",
+        "level": 4,
+        "anchorId": "calculus-101-one-dimension",
+        "className": "text-xl font-semibold text-slate-800 dark:text-slate-100 mt-6 mb-3"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_159",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300",
+        "math": [
+          "x_0\\in\\mathbb{R}",
+          "p_0(x_0)",
+          "\\Psi:\\mathbb{R}\\to\\mathbb{R}",
+          "x_1=\\Psi(x_0)"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "p_1(x_1) = p_0\\bigl(\\Psi^{-1}(x_1)\\bigr)\\, \\left|\\frac{\\mathrm{d}\\Psi^{-1}}{\\mathrm{d} x_1}\\right|."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_160",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\Psi",
+          "x_0",
+          "x_1",
+          "|\\frac{\\mathrm{d}\\Psi^{-1}}{\\mathrm{d} x_1}|"
+        ]
+      },
+      {
+        "type": "heading",
+        "id": "h4_161",
+        "level": 4,
+        "anchorId": "higher-dimensions",
+        "className": "text-xl font-semibold text-slate-800 dark:text-slate-100 mt-6 mb-3"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_162",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300",
+        "math": [
+          "\\mathbb{R}^D",
+          "\\Psi:\\mathbb{R}^D\\to\\mathbb{R}^D",
+          "\\mathbf{x}_1=\\Psi(\\mathbf{x}_0)",
+          "p_0",
+          "p_1"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "p_1(\\mathbf{x}_1) = p_0\\bigl(\\Psi^{-1}(\\mathbf{x}_1)\\bigr)\\, \\left|\\det\\frac{\\partial \\Psi^{-1}}{\\partial \\mathbf{x}_1}\\right|."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_163",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_164",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockquote",
+        "id": "q_165",
+        "className": "border-l-4 border-orange-400 dark:border-orange-300 pl-6 italic text-lg text-slate-700 dark:text-slate-300 my-6"
+      },
+      {
+        "type": "image",
+        "src": "/assets/change-of-variable.png",
+        "altId": "img_166",
+        "imgClassName": "block w-full h-auto",
+        "wrapperClassName": "mb-3"
+      },
+      {
+        "type": "heading",
+        "id": "h3_167",
+        "level": 3,
+        "anchorId": "from-one-big-map-to-a-time-evolution",
+        "className": "text-2xl font-semibold text-slate-800 dark:text-slate-100 mt-8 mb-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_168",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300",
+        "math": [
+          "\\Psi"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_169",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbf{x}_0 \\xrightarrow{\\ \\Psi_1\\ } \\mathbf{x}_{\\Delta t} \\xrightarrow{\\ \\Psi_2\\ } \\mathbf{x}_{2\\Delta t} \\ \\cdots\\ \\xrightarrow{\\ \\Psi_L\\ } \\mathbf{x}_{T}, \\qquad \\Delta t = T/L."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_170",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockMath",
+        "math": "\\log p_T(\\mathbf{x}_T) = \\log p_0(\\mathbf{x}_0) - \\sum_{k=1}^L \\log\\left|\\det\\frac{\\partial \\Psi_k}{\\partial \\mathbf{x}}\\right|."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_171",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_172",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbf{x}_{t+\\Delta t}=\\mathbf{x}_t+\\Delta t\\,\\mathbf{v}_t(\\mathbf{x}_t),"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_173",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300"
+      },
+      {
+        "type": "blockMath",
+        "math": "\\Psi_{\\Delta t}(\\mathbf{x}):=\\mathbf{x}+\\Delta t\\,\\mathbf{v}_t(\\mathbf{x})."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_174",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "p_{t+\\Delta t}(\\mathbf{x})",
+          "\\mathbf{x}"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_175",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}",
+          "t",
+          "\\mathbf{x}"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\Psi_{\\Delta t}^{-1}(\\mathbf{x}) = \\mathbf{x}-\\Delta t\\,\\mathbf{v}_t(\\mathbf{x})+o(\\Delta t),"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_176",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockMath",
+        "math": "p_t\\!\\left(\\Psi_{\\Delta t}^{-1}(\\mathbf{x})\\right) = p_t(\\mathbf{x}) -\\Delta t\\,\\mathbf{v}_t(\\mathbf{x})\\cdot\\nabla_{\\mathbf{x}}p_t(\\mathbf{x}) +o(\\Delta t)."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_177",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\Psi_{\\Delta t}"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\frac{\\partial \\Psi_{\\Delta t}}{\\partial \\mathbf{x}} = \\mathbf{I}+\\Delta t\\,\\nabla_{\\mathbf{x}}\\mathbf{v}_t(\\mathbf{x}) \\quad\\Longrightarrow\\quad \\left|\\det\\frac{\\partial \\Psi_{\\Delta t}^{-1}}{\\partial \\mathbf{x}}\\right| = 1-\\Delta t\\,\\nabla_{\\mathbf{x}}\\cdot\\mathbf{v}_t(\\mathbf{x})+o(\\Delta t)."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_178",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockMath",
+        "math": "p_{t+\\Delta t}(\\mathbf{x}) = p_t\\!\\left(\\Psi_{\\Delta t}^{-1}(\\mathbf{x})\\right)\\, \\left|\\det\\frac{\\partial \\Psi_{\\Delta t}^{-1}}{\\partial \\mathbf{x}}\\right|,"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_179",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockMath",
+        "math": "p_{t+\\Delta t}(\\mathbf{x}) = p_t(\\mathbf{x}) -\\Delta t\\,\\nabla_{\\mathbf{x}}\\cdot\\bigl(p_t(\\mathbf{x})\\,\\mathbf{v}_t(\\mathbf{x})\\bigr) +o(\\Delta t)."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_180",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\Delta t\\to 0"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\frac{\\partial p_t(\\mathbf{x})}{\\partial t} = -\\nabla_{\\mathbf{x}}\\cdot\\bigl(p_t(\\mathbf{x})\\,\\mathbf{v}_t(\\mathbf{x})\\bigr).",
+        "wrapperClassName": "bg-orange-50 dark:bg-slate-800 border-2 border-orange-100 dark:border-slate-600 rounded-lg p-6 my-6 overflow-x-auto"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_181",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_182",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_183",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbf{J}_{\\text{adv}}(\\mathbf{x},t) := p_t(\\mathbf{x})\\,\\mathbf{v}_t(\\mathbf{x})"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_184",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}"
+        ]
+      },
+      {
+        "type": "blockquote",
+        "id": "q_185",
+        "className": "border-l-4 border-orange-400 dark:border-orange-300 pl-6 italic text-lg text-slate-700 dark:text-slate-300 my-6",
+        "math": [
+          "\\mathbf{x}"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_186",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300",
+        "math": [
+          "-\\nabla\\!\\cdot \\mathbf{J}_{\\text{adv}}"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_187",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "interactive",
+        "panelId": "interactive-change-of-variable-2d-map",
+        "titleId": "panel_188",
+        "src": "/assets/cov_2d_map.html",
+        "height": 640
+      },
+      {
+        "type": "heading",
+        "id": "h3_189",
+        "level": 3,
+        "anchorId": "enter-the-noise",
+        "className": "text-2xl font-semibold text-slate-800 dark:text-slate-100 mt-8 mb-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_190",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300",
+        "math": [
+          "\\mathbf{v}_t"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_191",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_192",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbf{J}_{\\text{adv}}(\\mathbf{x},t) = p_t(\\mathbf{x})\\,\\mathbf{f}_t(\\mathbf{x}),"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_193",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbf{J}_{\\text{spread}}(\\mathbf{x},t) = -\\frac{1}{2}g^2(t)\\,\\nabla_{\\mathbf{x}}p_t(\\mathbf{x})."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_194",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockMath",
+        "math": "\\frac{\\partial p_t(\\mathbf{x})}{\\partial t} = -\\nabla_{\\mathbf{x}}\\cdot\\Big(\\mathbf{J}_{\\text{move}}(\\mathbf{x},t)+\\mathbf{J}_{\\text{spread}}(\\mathbf{x},t)\\Big) = -\\nabla_{\\mathbf{x}}\\cdot\\bigl(\\mathbf{f}_t(\\mathbf{x})\\,p_t(\\mathbf{x})\\bigr) +\\frac{1}{2}g(t)^2\\,\\Delta_{\\mathbf{x}}p_t(\\mathbf{x}).",
+        "wrapperClassName": "bg-orange-50 dark:bg-slate-800 border-2 border-orange-100 dark:border-slate-600 rounded-lg p-6 my-6 overflow-x-auto"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_195",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "interactive",
+        "panelId": "interactive-fokker-planck-equation",
+        "titleId": "panel_196",
+        "src": "/assets/fokker_planck.html",
+        "height": 640
+      },
+      {
+        "type": "paragraph",
+        "id": "p_197",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_198",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "p(\\mathbf{x}_t\\mid \\mathbf{x}_0)=\\mathcal{N}(\\mathbf{x}_t;\\alpha_t\\mathbf{x}_0,\\sigma_t^2\\mathbf{I})",
+          "t",
+          "p_t"
+        ]
+      },
+      {
+        "type": "image",
+        "src": "/assets/fokker_planck_gmm_to_equilibrium.gif",
+        "altId": "img_199",
+        "imgClassName": "block w-full h-auto",
+        "wrapperClassName": "mb-3"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_200",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "p_t"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "id": "p_201",
+    "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+    "links": [
+      {
+        "href": "https://arxiv.org/pdf/2510.21890#page=403",
+        "target": "_blank",
+        "rel": "noopener noreferrer",
+        "className": "text-orange-500 hover:text-orange-600 underline underline-offset-2"
+      }
+    ]
+  },
+  {
+    "type": "section",
+    "children": [
+      {
+        "type": "heading",
+        "id": "h2_202",
+        "level": 2,
+        "anchorId": "iii-from-slow-samplers-to-flow-maps",
+        "className": "text-3xl font-bold text-slate-900 dark:text-white mt-12 mb-6 border-t pt-8 border-slate-200 dark:border-slate-700"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_203",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_204",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockquote",
+        "id": "q_205",
+        "className": "border-l-4 border-orange-400 dark:border-orange-300 pl-6 italic text-lg text-slate-700 dark:text-slate-300 my-6"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_206",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300"
+      },
+      {
+        "type": "heading",
+        "id": "h3_207",
+        "level": 3,
+        "anchorId": "what-is-a-flow-map-model",
+        "className": "text-2xl font-semibold text-slate-800 dark:text-slate-100 mt-8 mb-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_208",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300",
+        "math": [
+          "\\mathbf{v}(\\mathbf{x},t)"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\frac{\\mathrm{d}\\mathbf{x}(u)}{\\mathrm{d}u} = \\mathbf{v}\\bigl(\\mathbf{x}(u),u\\bigr)."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_209",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_s",
+          "s",
+          "t",
+          "\\mathbf{x}_t",
+          "s",
+          "t"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\Psi_{s\\to t}(\\mathbf{x}_s) = \\mathbf{x}_s+\\int_s^t \\mathbf{v}\\bigl(\\mathbf{x}(u),u\\bigr)\\,\\mathrm{d}u."
+      },
+      {
+        "type": "image",
+        "src": "/assets/flow-map.svg",
+        "altId": "img_210",
+        "imgClassName": "block w-full h-auto",
+        "wrapperClassName": "mb-3"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_211",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbf{G}_\\theta(\\mathbf{x}_s,s,t)\\approx \\Psi_{s\\to t}(\\mathbf{x}_s)."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_212",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\Psi_{s\\to t}",
+          "s",
+          "t",
+          "\\mathbf{x}_s\\sim p_s",
+          "\\mathbf{G}_\\theta",
+          "s",
+          "t"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathcal{L}_{\\text{oracle}}(\\theta) = \\mathbb{E}_{s,t}\\,\\mathbb{E}_{\\mathbf{x}_s\\sim p_s} \\Bigl[ w(s,t)d\\bigl(\\mathbf{G}_\\theta(\\mathbf{x}_s,s,t),\\,\\Psi_{s\\to t}(\\mathbf{x}_s)\\bigr) \\Bigr].",
+        "wrapperClassName": "bg-orange-50 dark:bg-slate-800 border-2 border-orange-100 dark:border-slate-600 rounded-lg p-6 my-6 overflow-x-auto"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_213",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "d(\\cdot,\\cdot)",
+          "w(s,t)",
+          "\\mathbf{G}_\\theta(\\mathbf{x}_s,s,t)",
+          "\\Psi_{s\\to t}(\\mathbf{x}_s)",
+          "\\mathbf{x}_T \\sim p_{\\text{prior}}"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbf{G}_\\theta(\\mathbf{x}_T, T, 0)."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_214",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\Psi_{s\\to t}"
+        ]
+      },
+      {
+        "type": "heading",
+        "id": "h3_215",
+        "level": 3,
+        "anchorId": "three-flow-map-families",
+        "className": "text-2xl font-semibold text-slate-800 dark:text-slate-100 mt-8 mb-4"
+      },
+      {
+        "type": "heading",
+        "id": "h4_216",
+        "level": 4,
+        "anchorId": "consistency-models-cm",
+        "className": "text-xl font-semibold text-slate-800 dark:text-slate-100 mt-6 mb-3"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_217",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300",
+        "math": [
+          "0",
+          "\\Psi_{s\\to 0}",
+          "\\mathbf{x}_s",
+          "0"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbf{f}_\\theta(\\mathbf{x}_s,s)\\approx \\Psi_{s\\to 0}(\\mathbf{x}_s)."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_218",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "s",
+          "\\mathbf{x}_s\\sim p_s",
+          "w(s)",
+          "d"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathcal{L}_{\\text{oracle-CM}}(\\theta) = \\mathbb{E}_{s}\\,\\mathbb{E}_{\\mathbf{x}_s\\sim p_s} \\Bigl[ w(s)\\,d\\bigl(\\mathbf{f}_\\theta(\\mathbf{x}_s,s),\\,\\Psi_{s\\to 0}(\\mathbf{x}_s)\\bigr) \\Bigr]."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_219",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\Psi_{s\\to 0}",
+          "t",
+          "s",
+          "0",
+          "s",
+          "s-\\Delta s",
+          "s-\\Delta s",
+          "0",
+          "\\mathbf{x}_s",
+          "\\Psi_{s\\to s-\\Delta s}(\\mathbf{x}_s)",
+          "0",
+          "\\mathbf{f}_{\\theta^-}",
+          "0"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\Psi_{s\\to 0}(\\mathbf{x}_s) \\;\\approx\\; \\mathbf{f}_{\\theta^-}(\\Psi_{s\\to s-\\Delta s}(\\mathbf{x}_s),\\,s-\\Delta s), \\qquad \\Delta s>0."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_220",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\widehat{\\mathbf{x}}_{s-\\Delta s}",
+          "\\Psi_{s\\to s-\\Delta s}(\\mathbf{x}_s)"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_221",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_s"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\widehat{\\mathbf{x}}_{s-\\Delta s} = \\text{one solver step using the teacher, from } s \\text{ to } s-\\Delta s"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_222",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\widehat{\\mathbf{x}}_{s-\\Delta s}",
+          "s",
+          "s-\\Delta s"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_223",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_s",
+          "\\mathbf{x}_0",
+          "\\boldsymbol{\\epsilon}",
+          "s-\\Delta s"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\widehat{\\mathbf{x}}_{s-\\Delta s} = \\alpha_{s-\\Delta s}\\mathbf{x}_0 + \\sigma_{s-\\Delta s}\\boldsymbol{\\epsilon}."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_224",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "heading",
+        "id": "h4_225",
+        "level": 4,
+        "anchorId": "consistency-trajectory-models-ctm",
+        "className": "text-xl font-semibold text-slate-800 dark:text-slate-100 mt-6 mb-3"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_226",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300",
+        "math": [
+          "\\Psi_{s\\to t}"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\Psi_{s\\to t}(\\mathbf{x}_s)=\\mathbf{x}_s+\\int_s^t \\mathbf{v}(\\mathbf{x}(u),u)\\,\\mathrm{d}u,"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_227",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_s"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\Psi_{s\\to t}(\\mathbf{x}_s) = \\frac{t}{s}\\,\\mathbf{x}_s + \\Bigl(1-\\frac{t}{s}\\Bigr)\\,\\mathbf{g}(\\mathbf{x}_s,s,t), \\qquad \\mathbf{g}(\\mathbf{x}_s,s,t) := \\mathbf{x}_s+\\frac{s}{s-t}\\int_s^t \\mathbf{v}(\\mathbf{x}(u),u)\\,\\mathrm{d}u."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_228",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbf{G}_\\theta(\\mathbf{x}_s,s,t) := \\frac{t}{s}\\,\\mathbf{x}_s + \\Bigl(1-\\frac{t}{s}\\Bigr)\\,\\mathbf{g}_\\theta(\\mathbf{x}_s,s,t),"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_229",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{g}_\\theta",
+          "\\mathbf{g}(\\mathbf{x}_s,s,t)",
+          "\\mathbf{g}_\\theta \\approx \\mathbf{g}"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_230",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "t=s",
+          "\\mathbf{G}_\\theta(\\mathbf{x}_s,s,s)=\\mathbf{x}_s"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_231",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{g}",
+          "t\\to s",
+          "\\mathbf{g}(\\mathbf{x}_s,s,t)"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbf{g}(\\mathbf{x}_s,s,t) = \\mathbf{x}_s - s\\,\\mathbf{v}(\\mathbf{x}_s,s) + \\mathcal{O}(|t-s|)."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_232",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{g}",
+          "s\\to t"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbf{v}(\\mathbf{x}_s,s)\\;\\approx\\;\\frac{\\mathbf{x}_s-\\mathbf{g}_\\theta(\\mathbf{x}_s,s,s)}{s}."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_233",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{g}_\\theta(\\cdot,s,s)"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_234",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "u",
+          "s",
+          "t"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\Psi_{s\\to t} \\;=\\; \\Psi_{u\\to t}\\circ \\Psi_{s\\to u}."
+      },
+      {
+        "type": "image",
+        "src": "/assets/semigroup.svg",
+        "altId": "img_235",
+        "imgClassName": "block w-full h-auto",
+        "wrapperClassName": "mb-3"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_236",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "u"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\Psi_{s\\to t}(\\mathbf{x}_s) \\;\\approx\\; \\mathbf{G}_{\\theta^-}\\Bigl(\\Psi_{s\\to u}(\\mathbf{x}_s),\\,u,\\,t\\Bigr),"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_237",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\Psi_{s\\to u}(\\mathbf{x}_s)",
+          "\\mathbf{x}_s",
+          "s",
+          "u"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\Psi_{s\\to u}(\\mathbf{x}_s) \\approx \\text{few solver steps using the pre-trained diffusion teacher, from } s \\text{ to } u."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_238",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{g}_\\theta(\\cdot,s,s)",
+          "\\Psi_{s\\to u}(\\mathbf{x}_s)",
+          "\\mathbf{g}_\\theta(\\cdot,s,s)"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\Psi_{s\\to u}(\\mathbf{x}_s) \\approx \\text{few solver steps using } \\mathbf{g}_\\theta(\\cdot,s,s) \\text{ from } s \\text{ to } u."
+      },
+      {
+        "type": "image",
+        "src": "/assets/ctm-target.svg",
+        "altId": "img_239",
+        "imgClassName": "block w-full h-auto",
+        "wrapperClassName": "mb-3"
+      },
+      {
+        "type": "heading",
+        "id": "h4_240",
+        "level": 4,
+        "anchorId": "mean-flow-mf",
+        "className": "text-xl font-semibold text-slate-800 dark:text-slate-100 mt-6 mb-3"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_241",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300",
+        "math": [
+          "\\Psi_{s\\to t}"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbf{h}(\\mathbf{x}_s,s,t) := \\frac{1}{t-s}\\int_s^t \\mathbf{v}\\bigl(\\mathbf{x}(u),u\\bigr)\\,\\mathrm{d}u, \\qquad \\mathbf{h}_\\theta(\\mathbf{x}_s,s,t)\\approx \\mathbf{h}(\\mathbf{x}_s,s,t)."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_242",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockMath",
+        "math": "\\Psi_{s\\to t}(\\mathbf{x}_s)\\approx \\mathbf{x}_s+(t-s)\\,\\mathbf{h}_\\theta(\\mathbf{x}_s,s,t)."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_243",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_244",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{h}"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "(t-s)\\,\\mathbf{h}(\\mathbf{x}_s,s,t)=\\int_s^t \\mathbf{v}\\bigl(\\mathbf{x}(u),u\\bigr)\\,\\mathrm{d}u,"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_245",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "s",
+          "\\mathbf{x}_s"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\frac{\\mathrm{d}}{\\mathrm{d}s}\\mathbf{x}_s=\\mathbf{v}(\\mathbf{x}_s,s)."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_246",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "s",
+          "\\mathbf{h}"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbf{h}(\\mathbf{x}_s,s,t) = \\mathbf{v}(\\mathbf{x}_s,s) - (s-t)\\Bigl( \\mathbf{v}(\\mathbf{x}_s,s)\\,\\partial_{\\mathbf{x}} \\mathbf{h}(\\mathbf{x}_s,s,t) + \\partial_{s} \\mathbf{h}(\\mathbf{x}_s,s,t) \\Bigr)."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_247",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_248",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{h}_{\\theta^-}",
+          "\\mathbf{h}"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbf{h}(\\mathbf{x}_s,s,t) \\approx \\mathbf{v}(\\mathbf{x}_s,s) - (s-t)\\Bigl( \\mathbf{v}(\\mathbf{x}_s,s)\\,\\partial_{\\mathbf{x}} \\mathbf{h}_{\\theta^-}(\\mathbf{x}_s,s,t) + \\partial_{s} \\mathbf{h}_{\\theta^-}(\\mathbf{x}_s,s,t) \\Bigr)."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_249",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{v}(\\mathbf{x}_s,s)",
+          "\\widehat{\\mathbf{v}}(\\mathbf{x}_s,s)",
+          "\\mathbf{x}_s",
+          "\\mathbf{x}_0",
+          "\\boldsymbol{\\epsilon}",
+          "s"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\widehat{\\mathbf{v}}(\\mathbf{x}_s,s)=\\alpha_s'\\mathbf{x}_0 +\\sigma_s' \\boldsymbol{\\epsilon}."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_250",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{h}(\\mathbf{x}_s,s,t)"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbf{h}_{\\theta^-}^{\\text{tgt}}(\\mathbf{x}_s,s,t) := \\widehat{\\mathbf{v}}(\\mathbf{x}_s,s) - (s-t)\\Bigl( \\widehat{\\mathbf{v}}(\\mathbf{x}_s,s)\\,\\partial_{\\mathbf{x}} \\mathbf{h}_{\\theta^-}(\\mathbf{x}_s,s,t) + \\partial_{s} \\mathbf{h}_{\\theta^-}(\\mathbf{x}_s,s,t) \\Bigr)."
+      },
+      {
+        "type": "heading",
+        "id": "h3_251",
+        "level": 3,
+        "anchorId": "how-the-three-flow-map-models-relate",
+        "className": "text-2xl font-semibold text-slate-800 dark:text-slate-100 mt-8 mb-4"
+      },
+      {
+        "type": "interactive",
+        "panelId": "interactive-flow-map-models-comparison",
+        "titleId": "panel_252",
+        "src": "/assets/flow_map_models.html",
+        "height": 640
+      },
+      {
+        "type": "paragraph",
+        "id": "p_253",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300",
+        "math": [
+          "t=0",
+          "\\Psi_{s\\to 0}"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_254",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\Psi_{t\\to s}(\\mathbf{x}_t)"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\Psi_{t\\to s}(\\mathbf{x}_t) = \\frac{s}{t}\\mathbf{x}_t + \\frac{t-s}{t}\\underbrace{\\Bigl[\\mathbf{x}_t+\\frac{t}{t-s}\\int_t^s \\mathbf{v}(\\mathbf{x}_u, u)\\,\\mathrm{d}u\\Bigr]}_{\\approx\\,\\mathbf{g}_\\theta} = \\mathbf{x}_t + (s-t)\\underbrace{\\Bigl[\\frac{1}{s-t}\\int_t^s \\mathbf{v}(\\mathbf{x}_u, u)\\,\\mathrm{d}u\\Bigr]}_{\\approx\\,\\mathbf{h}_\\theta}.",
+        "wrapperClassName": "overflow-x-auto my-6"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_255",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockMath",
+        "math": "\\bigl\\|\\mathbf{G}_\\theta(\\mathbf{x}_t,t,s)-\\Psi_{t\\to s}(\\mathbf{x}_t)\\bigr\\|_2^2."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_256",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbf{G}_\\theta(\\mathbf{x}_t,t,s) = \\frac{s}{t}\\mathbf{x}_t+\\frac{t-s}{t}\\,\\mathbf{g}_\\theta(\\mathbf{x}_t,t,s), \\qquad \\Psi_{t\\to s}(\\mathbf{x}_t) = \\frac{s}{t}\\mathbf{x}_t+\\frac{t-s}{t}\\Bigl(\\mathbf{x}_t+\\frac{t}{t-s}\\int_t^s \\mathbf{v}(\\mathbf{x}_u,u)\\,\\mathrm{d}u\\Bigr)."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_257",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\frac{s}{t}\\mathbf{x}_t"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\bigl\\|\\mathbf{G}_\\theta(\\mathbf{x}_t,t,s)-\\Psi_{t\\to s}(\\mathbf{x}_t)\\bigr\\|_2^2 = \\Bigl(\\frac{t-s}{t}\\Bigr)^2 \\Bigl\\| \\mathbf{g}_\\theta(\\mathbf{x}_t,t,s) - \\Bigl(\\mathbf{x}_t+\\frac{t}{t-s}\\int_t^s \\mathbf{v}(\\mathbf{x}_u,u)\\,\\mathrm{d}u\\Bigr) \\Bigr\\|_2^2."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_258",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockMath",
+        "math": "\\mathbf{g}_\\theta(\\mathbf{x}_t,t,s):=\\mathbf{x}_t-t\\,\\mathbf{h}_\\theta(\\mathbf{x}_t,t,s)."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_259",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{x}_t"
+        ]
+      },
+      {
+        "type": "blockMath",
+        "math": "\\Bigl\\| \\mathbf{g}_\\theta(\\mathbf{x}_t,t,s) - \\Bigl(\\mathbf{x}_t+\\frac{t}{t-s}\\int_t^s \\mathbf{v}(\\mathbf{x}_u,u)\\,\\mathrm{d}u\\Bigr) \\Bigr\\|_2^2 = t^2\\Bigl\\| \\mathbf{h}_\\theta(\\mathbf{x}_t,t,s) - \\Bigl(\\frac{1}{s-t}\\int_t^s \\mathbf{v}(\\mathbf{x}_u,u)\\,\\mathrm{d}u\\Bigr) \\Bigr\\|_2^2."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_260",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      },
+      {
+        "type": "blockMath",
+        "math": "\\bigl\\|\\mathbf{G}_\\theta(\\mathbf{x}_t,t,s)-\\Psi_{t\\to s}(\\mathbf{x}_t)\\bigr\\|_2^2 = (t-s)^2 \\Bigl\\| \\mathbf{h}_\\theta(\\mathbf{x}_t,t,s) - \\Bigl(\\frac{1}{s-t}\\int_t^s \\mathbf{v}(\\mathbf{x}_u,u)\\,\\mathrm{d}u\\Bigr) \\Bigr\\|_2^2."
+      },
+      {
+        "type": "paragraph",
+        "id": "p_261",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\mathbf{g}_\\theta",
+          "\\mathbf{h}_\\theta",
+          "t^2"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_262",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\Psi_{s\\to t}"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "id": "p_263",
+    "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+    "links": [
+      {
+        "href": "https://arxiv.org/pdf/2510.21890#page=328",
+        "target": "_blank",
+        "rel": "noopener noreferrer",
+        "className": "text-orange-500 hover:text-orange-600 underline underline-offset-2"
+      },
+      {
+        "href": "https://arxiv.org/pdf/2510.21890#page=346",
+        "target": "_blank",
+        "rel": "noopener noreferrer",
+        "className": "text-orange-500 hover:text-orange-600 underline underline-offset-2"
+      }
+    ]
+  },
+  {
+    "type": "section",
+    "children": [
+      {
+        "type": "heading",
+        "id": "h2_264",
+        "level": 2,
+        "anchorId": "conclusion",
+        "className": "text-3xl font-bold text-slate-900 dark:text-white mt-12 mb-6 border-t pt-8 border-slate-200 dark:border-slate-700"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_265",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300"
+      },
+      {
+        "type": "paragraph",
+        "id": "p_266",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "p_t",
+          "p(\\mathbf{x}_t\\mid \\mathbf{x}_0)"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_267",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4",
+        "math": [
+          "\\Psi_{s\\to t}"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "id": "p_268",
+        "className": "leading-relaxed text-slate-700 dark:text-slate-300 mt-4"
+      }
+    ]
+  }
+]

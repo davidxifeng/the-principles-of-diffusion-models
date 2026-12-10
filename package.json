@@ -8,7 +8,10 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit -p tsconfig.app.json"
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
+    "i18n:extract": "python3 scripts/i18n/extract_blog.py && python3 scripts/i18n/extract_assets.py",
+    "i18n:validate": "python3 scripts/i18n/validate.py",
+    "i18n:build-assets": "python3 scripts/i18n/build_assets_bundle.py"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.4",

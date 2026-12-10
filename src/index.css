@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Refined CJK + Latin typography */
+html[lang="zh-CN"] body {
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+}
+
 /* KaTeX Dark Mode Fix */
 html.dark .katex,
 html.dark .katex *,

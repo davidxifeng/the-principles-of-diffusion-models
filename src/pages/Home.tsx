@@ -1,6 +1,7 @@
 // src/pages/Home.tsx
 import { useState, useEffect, useRef } from 'react';
 import type { TouchEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   ExternalLink,
   Code,
@@ -22,6 +23,9 @@ import { getVisitorCount } from '../lib/visitorTracking';
 import ScrollToTop from '../components/ScrollToTop';
 import CommentsSection from '../components/CommentsSection';
 import DarkModeToggle from '../components/DarkModeToggle';
+import { useLanguage } from '../i18n/LanguageContext';
+import { BilingualBlock, BilingualHeading } from '../i18n/Bilingual';
+import type { RichLinkMeta } from '../i18n/types';
 
 // Injected at build time by Vite (see vite.config.ts).
 // Falls back to current date if not defined (e.g., during local dev).
@@ -34,11 +38,12 @@ const BUILD_DATE = typeof __BUILD_TIMESTAMP__ !== 'undefined'
  ========================= */
 
 function XPostPreview() {
+  const { t, pair } = useLanguage();
   const postUrl = 'https://x.com/JCJesseLai/status/1983325172909433002?s=20';
 
   useEffect(() => {
     const loadTweet = () => {
-      const twttr = (window as any).twttr;
+      const twttr = (window as unknown as { twttr?: { widgets?: { load?: () => void } } }).twttr;
       if (twttr?.widgets?.load) {
         twttr.widgets.load();
       }
@@ -67,12 +72,14 @@ function XPostPreview() {
         <div className="flex items-start justify-between gap-4 mb-3">
           <div>
             <p className="text-xs uppercase tracking-[0.18em] font-semibold text-orange-500 dark:text-orange-300">
-              Social announcement
+              {t('home.socialEyebrow')}
             </p>
 
-            <h4 className="mt-1 text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100">
-              Follow the public discussion and latest updates on X
-            </h4>
+            <BilingualHeading
+              as="h4"
+              {...pair('home.socialTitle')}
+              className="mt-1 text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100"
+            />
           </div>
 
           <a
@@ -81,11 +88,10 @@ function XPostPreview() {
             rel="noopener noreferrer"
             className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-700 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
           >
-            Open on X
+            {t('home.socialOpenOnX')}
             <ExternalLink className="h-3.5 w-3.5" />
           </a>
         </div>
-
       </div>
 
       <div className="rounded-2xl border border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-900 p-3 sm:p-4 shadow-md">
@@ -97,7 +103,7 @@ function XPostPreview() {
             data-align="center"
             data-theme="light"
           >
-            <a href={postUrl}>View the announcement post on X</a>
+            <a href={postUrl}>{t('home.socialTweetFallback')}</a>
           </blockquote>
         </div>
       </div>
@@ -110,6 +116,8 @@ function XPostPreview() {
    ========================= */
 
 export default function Home() {
+  const { t, pair } = useLanguage();
+  const navigate = useNavigate();
   const [copied, setCopied] = useState(false);
   const [visitorCount, setVisitorCount] = useState<number>(0);
   const accessBookRef = useRef<HTMLDivElement>(null);
@@ -158,12 +166,12 @@ export default function Home() {
 
   type Tab = {
     id: string;
-    label: string;
+    labelKey: string;
     icon: typeof FileText;
     type: 'external' | 'internal';
     url?: string;
     path?: string;
-    badge?: string;
+    badgeKey?: string;
   };
 
   const authors = [
@@ -181,107 +189,194 @@ export default function Home() {
   const tabsRow1: Tab[] = [
     {
       id: 'arxiv',
-      label: 'arXiv',
+      labelKey: 'home.tabArxiv',
       icon: FileText,
       type: 'external',
       url: 'https://arxiv.org/abs/2510.21890',
     },
     {
       id: 'blog',
-      label: 'Blog Post',
+      labelKey: 'home.tabBlog',
       icon: Feather,
       type: 'internal',
       path: '/blog',
-      badge: "ICLR'26 Blog Post Track",
+      badgeKey: 'home.tabBlogBadge',
     },
     {
       id: 'teaching',
-      label: 'Teaching Guide',
+      labelKey: 'home.tabTeaching',
       icon: GraduationCap,
       type: 'internal',
       path: '/teaching',
     },
   ];
 
-const tabsRow2: Tab[] = [
-  {
-    id: 'codes',
-    label: 'Codes',
-    icon: Code,
-    type: 'internal',
-    path: '/codes',
-  },
-  {
-    id: 'errata',
-    label: 'Update & Errata',
-    icon: FileWarning,
-    type: 'internal',
-    path: '/errata',
-  },
-  {
-    id: 'publisher',
-    label: 'Publisher Version',
-    icon: ExternalLink,
-    type: 'internal',
-    path: '/publisher',
-  },
-];
+  const tabsRow2: Tab[] = [
+    {
+      id: 'codes',
+      labelKey: 'home.tabCodes',
+      icon: Code,
+      type: 'internal',
+      path: '/codes',
+    },
+    {
+      id: 'errata',
+      labelKey: 'home.tabErrata',
+      icon: FileWarning,
+      type: 'internal',
+      path: '/errata',
+    },
+    {
+      id: 'publisher',
+      labelKey: 'home.tabPublisher',
+      icon: ExternalLink,
+      type: 'internal',
+      path: '/publisher',
+    },
+  ];
 
-  
   const handleTabClick = (tab: Tab) => {
     if (tab.type === 'external' && tab.url) {
       window.open(tab.url, '_blank', 'noopener,noreferrer');
     } else if (tab.type === 'internal' && tab.path) {
       sessionStorage.setItem('scrollToTab', tab.id);
-      window.location.href = tab.path;
+      navigate(tab.path);
     }
   };
 
-  // TOC blocks
+  const orangeLink: RichLinkMeta = {
+    href: 'https://arxiv.org/abs/2510.21890',
+    target: '_blank',
+    rel: 'noopener noreferrer',
+    className:
+      'text-orange-600 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300 underline underline-offset-2',
+  };
+
+  const violetLinkCls =
+    'text-violet-600 hover:text-violet-700 dark:text-violet-400 dark:hover:text-violet-300 underline underline-offset-2';
+
+  const newsItems: Array<{
+    dateOrTitle: string;
+    isTitleKey?: boolean;
+    bodyKey: string;
+    theme: 'orange' | 'violet' | 'slate';
+    links?: RichLinkMeta[];
+  }> = [
+    {
+      dateOrTitle: 'home.news1Title',
+      isTitleKey: true,
+      bodyKey: 'home.news1Body',
+      theme: 'orange',
+      links: [orangeLink],
+    },
+    {
+      dateOrTitle: 'home.news2Title',
+      isTitleKey: true,
+      bodyKey: 'home.news2Body',
+      theme: 'orange',
+    },
+    {
+      dateOrTitle: '2026/05/27',
+      bodyKey: 'home.news3Body',
+      theme: 'violet',
+      links: [
+        {
+          href: 'https://arxiv.org/abs/2510.21890',
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          className: violetLinkCls,
+        },
+        {
+          href: '/errata',
+          internal: true,
+          className: violetLinkCls,
+        },
+      ],
+    },
+    {
+      dateOrTitle: '2026/06/03',
+      bodyKey: 'home.news4Body',
+      theme: 'violet',
+      links: [
+        {
+          href: 'https://cvpr.thecvf.com/virtual/2026/tutorial/36147',
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          className: violetLinkCls,
+        },
+        {
+          href: 'https://sites.google.com/view/cvpr26-principles-of-diffusion/home',
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          className: violetLinkCls,
+        },
+      ],
+    },
+    {
+      dateOrTitle: '2026/04/27',
+      bodyKey: 'home.news5Body',
+      theme: 'violet',
+      links: [
+        {
+          href: 'https://iclr-blogposts.github.io/2026/blog/2026/tracing-principles-behind-modern-diffusion-models/',
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          className: violetLinkCls,
+        },
+        {
+          href: '/blog',
+          internal: true,
+          className: violetLinkCls,
+        },
+      ],
+    },
+    {
+      dateOrTitle: '2026/01/05',
+      bodyKey: 'home.news6Body',
+      theme: 'slate',
+      links: [
+        {
+          href: 'https://kellyyutonghe.github.io/10799S26/resources/',
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          className: 'underline hover:no-underline',
+        },
+      ],
+    },
+    {
+      dateOrTitle: '2025/12/16',
+      bodyKey: 'home.news7Body',
+      theme: 'slate',
+    },
+    {
+      dateOrTitle: '2025/12/15',
+      bodyKey: 'home.news8Body',
+      theme: 'slate',
+    },
+    {
+      dateOrTitle: '2025/10/24',
+      bodyKey: 'home.news9Body',
+      theme: 'slate',
+    },
+  ];
+
   const aboutSlides: Array<{
-    heading: string;
+    headingKey: string;
     body: JSX.Element;
   }> = [
     {
-      heading: 'Overview: About the Book',
+      headingKey: 'home.aboutSlide0Heading',
       body: (
         <div className="text-slate-700 dark:text-slate-300 leading-relaxed space-y-4">
-          <p>
-            This book focuses on the principles that have shaped the development of diffusion models,
-            tracing their origins and showing how different formulations arise from common mathematical ideas.
-            Diffusion modeling begins by specifying a forward corruption process that gradually turns data into noise.
-            This forward process links the data distribution to a simple noise distribution by defining a continuous family
-            of intermediate distributions. The core objective of a diffusion model is to construct another process that runs
-            in the opposite direction, transforming noise into data while recovering the same intermediate distributions
-            defined by the forward corruption process.
-          </p>
-
-          <p>
-            We describe three complementary ways to formalize this idea. The variational view, inspired by variational autoencoders,
-            sees diffusion as learning to remove noise step by step, solving small denoising objectives that together teach the model
-            to turn noise back into data. The score-based view, rooted in energy-based modeling, learns the gradient of the evolving
-            data distribution, which indicates how to nudge samples toward more likely regions. The flow-based view, related to
-            normalizing flows, treats generation as following a smooth path that moves samples from noise to data under a learned velocity field.
-          </p>
-
-          <p>
-            These perspectives share a common backbone: a learned time-dependent velocity field whose flow transports
-            a simple prior to the data. With this in hand, sampling amounts to solving a differential equation that evolves
-            noise into data along a continuous generative trajectory. On this foundation, the monograph discusses guidance
-            — controllable generation — advanced numerical solvers — efficient sampling — and diffusion-motivated flow-map
-            models — direct mappings between arbitrary times along this trajectory.
-          </p>
-
-          <p>
-            This monograph is written for readers with a basic deep learning background who seek a clear, conceptual,
-            and mathematically grounded understanding of diffusion models. It clarifies the theoretical foundations,
-            explains the reasoning behind diverse formulations, and provides a stable footing for further study and research.
-          </p>
+          <BilingualBlock {...pair('home.aboutP1')} />
+          <BilingualBlock {...pair('home.aboutP2')} />
+          <BilingualBlock {...pair('home.aboutP3')} />
+          <BilingualBlock {...pair('home.aboutP4')} />
         </div>
       ),
     },
     {
-      heading: 'Announcement: Social Media Post',
+      headingKey: 'home.aboutSlide1Heading',
       body: <XPostPreview />,
     },
   ];
@@ -290,9 +385,6 @@ const tabsRow2: Tab[] = [
     const clamped = Math.max(0, Math.min(aboutSlides.length - 1, i));
     setAboutActive(clamped);
   };
-
-  const prevAbout = () => goAbout(aboutActive - 1);
-  const nextAbout = () => goAbout(aboutActive + 1);
 
   const onTouchStart = (e: TouchEvent<HTMLDivElement>) => {
     touchStartX.current = e.touches[0]?.clientX ?? null;
@@ -304,45 +396,50 @@ const tabsRow2: Tab[] = [
     if (start == null) return;
     const end = e.changedTouches[0]?.clientX ?? start;
     const dx = end - start;
-    if (dx > 50) prevAbout();
-    if (dx < -50) nextAbout();
+    if (dx > 50) goAbout(aboutActive - 1);
+    if (dx < -50) goAbout(aboutActive + 1);
   };
-  
 
-return (
-  <div className="relative min-h-screen transition-colors duration-200 bg-[#F8F2FF] dark:bg-slate-900">
-    <DarkModeToggle />
+  return (
+    <div className="relative min-h-screen transition-colors duration-200 bg-[#F8F2FF] dark:bg-slate-900">
+      <DarkModeToggle />
 
-    <div className="absolute left-4 right-20 top-4 z-40 flex justify-end sm:right-24">
-      <span
-        className="inline-flex max-w-[calc(100vw-7rem)] items-center truncate rounded-full px-4 py-2 text-[11px] font-bold tracking-wide shadow-lg sm:text-sm"
-        style={{
-          background:
-            'linear-gradient(135deg, #d4a017 0%, #f5d442 40%, #ffe066 55%, #f5d442 70%, #b8860b 100%)',
-          color: '#4a2800',
-          boxShadow:
-            '0 4px 16px rgba(180, 130, 20, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.4)',
-          border: '1px solid rgba(180, 130, 20, 0.3)',
-          textShadow: '0 1px 0 rgba(255, 255, 255, 0.3)',
-        }}
-      >
-        Forthcoming from MIT Press, 2027
-      </span>
-    </div>
+      <div className="absolute left-4 right-4 top-16 z-40 flex justify-center sm:top-5 sm:right-64 sm:justify-end">
+        <span
+          className="inline-flex max-w-full items-center truncate rounded-full px-4 py-2 text-[11px] font-bold tracking-wide shadow-lg sm:text-sm"
+          style={{
+            background:
+              'linear-gradient(135deg, #d4a017 0%, #f5d442 40%, #ffe066 55%, #f5d442 70%, #b8860b 100%)',
+            color: '#4a2800',
+            boxShadow:
+              '0 4px 16px rgba(180, 130, 20, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.4)',
+            border: '1px solid rgba(180, 130, 20, 0.3)',
+            textShadow: '0 1px 0 rgba(255, 255, 255, 0.3)',
+          }}
+        >
+          {t('home.badgeMitPress')}
+        </span>
+      </div>
 
-    <div className="max-w-5xl mx-auto px-4 pt-28 pb-12 sm:px-6 lg:px-8">
-      <header className="text-center mb-8">
-        <h1 className="text-5xl sm:text-[3.4rem] font-bold text-slate-900 dark:text-slate-100 leading-tight">
-          The Principles of Diffusion Models
-        </h1>
-      </header>
+      <div className="max-w-5xl mx-auto px-4 pt-28 pb-12 sm:px-6 lg:px-8">
+        <header className="text-center mb-8">
+          <BilingualHeading
+            as="h1"
+            {...pair('site.title')}
+            className="text-4xl sm:text-[3.4rem] font-bold text-slate-900 dark:text-slate-100 leading-tight"
+          />
+        </header>
 
         <div className="flex justify-center mb-8">
           <span className="inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400">
             <svg className="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
-              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm.75-13a.75.75 0 00-1.5 0v5c0 .414.336.75.75.75h4a.75.75 0 000-1.5h-3.25V5z" clipRule="evenodd" />
+              <path
+                fillRule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm.75-13a.75.75 0 00-1.5 0v5c0 .414.336.75.75.75h4a.75.75 0 000-1.5h-3.25V5z"
+                clipRule="evenodd"
+              />
             </svg>
-            Last updated: {BUILD_DATE}
+            {t('home.lastUpdated', { date: BUILD_DATE })}
           </span>
         </div>
 
@@ -350,7 +447,7 @@ return (
           <div className="flex items-center gap-3 mb-4">
             <Users className="w-6 h-6 text-orange-400" />
             <h2 className="text-2xl font-semibold text-slate-800 dark:text-slate-100">
-              Authors
+              {t('home.authors')}
             </h2>
           </div>
 
@@ -375,9 +472,9 @@ return (
                     </a>
                   ))}
 
-                  {(author as any).twitter && (
+                  {author.twitter && (
                     <a
-                      href={(author as any).twitter}
+                      href={author.twitter}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center gap-1 text-slate-600 dark:text-slate-400 hover:text-orange-400 dark:hover:text-orange-300 transition-colors"
@@ -399,14 +496,14 @@ return (
           <div className="flex items-center gap-3 mb-4">
             <Feather className="w-6 h-6 text-orange-400" />
             <h2 className="text-2xl font-semibold text-slate-800 dark:text-slate-100">
-              About This Book
+              {t('home.aboutTitle')}
             </h2>
           </div>
 
           <div className="flex items-center justify-end mb-3">
             <div className="flex items-center gap-2">
               <button
-                onClick={prevAbout}
+                onClick={() => goAbout(aboutActive - 1)}
                 disabled={aboutActive === 0}
                 className={
                   'inline-flex items-center justify-center rounded-lg border px-2.5 py-2 transition-colors ' +
@@ -415,13 +512,13 @@ return (
                     ? 'opacity-40 cursor-not-allowed'
                     : 'hover:bg-slate-50 dark:hover:bg-slate-800')
                 }
-                aria-label="Previous"
+                aria-label={t('common.previous')}
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
 
               <button
-                onClick={nextAbout}
+                onClick={() => goAbout(aboutActive + 1)}
                 disabled={aboutActive === aboutSlides.length - 1}
                 className={
                   'inline-flex items-center justify-center rounded-lg border px-2.5 py-2 transition-colors ' +
@@ -430,7 +527,7 @@ return (
                     ? 'opacity-40 cursor-not-allowed'
                     : 'hover:bg-slate-50 dark:hover:bg-slate-800')
                 }
-                aria-label="Next"
+                aria-label={t('common.next')}
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -458,7 +555,7 @@ return (
                       <div className="flex items-start justify-between gap-3 mb-4">
                         <div>
                           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-                            {s.heading}
+                            {t(s.headingKey)}
                           </h3>
                         </div>
                         <span
@@ -472,7 +569,11 @@ return (
                           {idx + 1} / {aboutSlides.length}
                         </span>
                       </div>
-                      {isOverview ? s.body : <div className="flex-1 min-h-0 overflow-y-auto pr-1">{s.body}</div>}
+                      {isOverview ? (
+                        s.body
+                      ) : (
+                        <div className="flex-1 min-h-0 overflow-y-auto pr-1">{s.body}</div>
+                      )}
                     </div>
                   </div>
                 );
@@ -491,7 +592,7 @@ return (
                     ? 'bg-orange-400 dark:bg-orange-300'
                     : 'bg-slate-300 dark:bg-slate-600 hover:bg-slate-400 dark:hover:bg-slate-500')
                 }
-                aria-label={`Go to slide ${i + 1}`}
+                aria-label={t('home.goToSlide', { n: i + 1 })}
               />
             ))}
           </div>
@@ -502,186 +603,43 @@ return (
           <div className="flex items-center gap-3 mb-6">
             <Newspaper className="w-6 h-6 text-orange-400" />
             <h2 className="text-2xl font-semibold text-slate-800 dark:text-slate-100">
-              News & Updates
+              {t('home.newsTitle')}
             </h2>
           </div>
 
           <div
             className="max-h-[38rem] overflow-y-auto pr-3 space-y-4 overscroll-contain scrollbar-thin scrollbar-thumb-slate-300 dark:scrollbar-thumb-slate-600 scrollbar-track-transparent"
-            aria-label="Scrollable news and updates"
+            aria-label={t('home.newsAriaLabel')}
           >
-            <div className="bg-slate-50 dark:bg-slate-700 rounded-lg p-4 border-l-4 border-orange-500">
-              <div className="flex items-start justify-between mb-2">
-                <span className="text-sm font-semibold text-orange-600 dark:text-orange-400">
-                  Version 3 Now on arXiv
-                </span>
-              </div>
-            
-              <p className="text-slate-700 dark:text-slate-300">
-                Our latest v3 is now on{" "}
-                <a
-                  href="https://arxiv.org/abs/2510.21890"
-                  className="text-orange-600 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300 underline underline-offset-2"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  arXiv
-                </a>
-                {" "}— ✨ new “Road Ahead” chapter on <strong>discrete diffusion</strong>
-                {" "}· 🛠️ major restructuring, including a revised diffusion solvers chapter
-                {" "}· 🧭 <strong>“reader guides”</strong> for every chapter.
-              </p>
-            </div>
-            <div className="bg-slate-50 dark:bg-slate-700 rounded-lg p-4 border-l-4 border-orange-500">
-              <div className="flex items-start justify-between mb-2">
-                <span className="text-sm font-semibold text-orange-600 dark:text-orange-400">
-                  Coming Soon from MIT Press, 2027
-                </span>
-              </div>
-              <p className="text-slate-700 dark:text-slate-300">
-                The physical print edition will be published by <strong>MIT Press</strong>, 2027. Stay tuned for availability and more details.
-              </p>
-            </div>
-            
-            <div className="bg-violet-50 dark:bg-violet-900/20 rounded-lg p-4 border-l-4 border-violet-500">
-              <div className="flex items-start justify-between mb-2">
-                <span className="text-sm font-semibold text-violet-600 dark:text-violet-400">
-                  2026/05/27
-                </span>
-              </div>
-            
-              <p className="text-slate-700 dark:text-slate-300">
-                Version 2 of our book is now available on{" "}
-                <a
-                  href="https://arxiv.org/abs/2510.21890"
-                  className="text-violet-600 hover:text-violet-700 dark:text-violet-400 dark:hover:text-violet-300 underline underline-offset-2"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  arXiv
-                </a>
-                . It incorporates community-reported errata — thank you! — and adds a walkthrough showing how the book&apos;s core principles extend to discrete diffusion. See{" "}
-                <a
-                  href="https://the-principles-of-diffusion-models.github.io/#/errata"
-                  className="text-violet-600 hover:text-violet-700 dark:text-violet-400 dark:hover:text-violet-300 underline underline-offset-2"
-                >
-                  Update &amp; Errata
-                </a>
-                {" "}for details.
-              </p>
-            </div>            
+            {newsItems.map((item, idx) => {
+              const cardCls =
+                item.theme === 'orange'
+                  ? 'bg-slate-50 dark:bg-slate-700 rounded-lg p-4 border-l-4 border-orange-500'
+                  : item.theme === 'violet'
+                    ? 'bg-violet-50 dark:bg-violet-900/20 rounded-lg p-4 border-l-4 border-violet-500'
+                    : 'bg-slate-50 dark:bg-slate-700 rounded-lg p-4 border-l-4 border-slate-500';
+              const labelCls =
+                item.theme === 'orange'
+                  ? 'text-sm font-semibold text-orange-600 dark:text-orange-400'
+                  : item.theme === 'violet'
+                    ? 'text-sm font-semibold text-violet-600 dark:text-violet-400'
+                    : 'text-sm font-semibold text-slate-600 dark:text-slate-400';
 
-            <div className="bg-violet-50 dark:bg-violet-900/20 rounded-lg p-4 border-l-4 border-violet-500">
-              <div className="flex items-start justify-between mb-2">
-                <span className="text-sm font-semibold text-violet-600 dark:text-violet-400">
-                  2026/06/03
-                </span>
-              </div>
-              <p className="text-slate-700 dark:text-slate-300">
-                We will give a tutorial at <strong>CVPR 2026</strong> based on the book, extended to cover discrete diffusion!
-                Check out the{" "}
-                <a
-                  href="https://cvpr.thecvf.com/virtual/2026/tutorial/36147"
-                  className="text-violet-600 hover:text-violet-700 dark:text-violet-400 dark:hover:text-violet-300 underline underline-offset-2"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  CVPR official page
-                </a>
-                {" "}and{" "}
-                <a
-                  href="https://sites.google.com/view/cvpr26-principles-of-diffusion/home"
-                  className="text-violet-600 hover:text-violet-700 dark:text-violet-400 dark:hover:text-violet-300 underline underline-offset-2"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  our tutorial project page
-                </a>
-                .
-              </p>
-            </div>
-
-            <div className="bg-violet-50 dark:bg-violet-900/20 rounded-lg p-4 border-l-4 border-violet-500">
-              <div className="flex items-start justify-between mb-2">
-                <span className="text-sm font-semibold text-violet-600 dark:text-violet-400">
-                  2026/04/27
-                </span>
-              </div>
-              <p className="text-slate-700 dark:text-slate-300">
-                Our blog post has been accepted to the <strong>ICLR 2026 Blog Post Track</strong>! Read it on the{" "}
-                <a
-                  href="https://iclr-blogposts.github.io/2026/blog/2026/tracing-principles-behind-modern-diffusion-models/"
-                  className="text-violet-600 hover:text-violet-700 dark:text-violet-400 dark:hover:text-violet-300 underline underline-offset-2"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  ICLR official page
-                </a>
-                , or check out our{" "}
-                <a
-                  href="https://the-principles-of-diffusion-models.github.io/#/blog"
-                  className="text-violet-600 hover:text-violet-700 dark:text-violet-400 dark:hover:text-violet-300 underline underline-offset-2"
-                >
-                  Blog Post
-                </a>
-                {" "}below.
-              </p>
-            </div>
-
-            <div className="bg-slate-50 dark:bg-slate-700 rounded-lg p-4 border-l-4 border-slate-500">
-              <div className="flex items-start justify-between mb-2">
-                <span className="text-sm font-semibold text-slate-600 dark:text-slate-400">
-                  2026/01/05
-                </span>
-              </div>
-
-              <p className="text-slate-700 dark:text-slate-300">
-                Our book is being adopted for a CMU&apos;s course{" "}
-                <a
-                  href="https://kellyyutonghe.github.io/10799S26/resources/"
-                  className="underline hover:no-underline"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  CMU 10-799 Diffusion &amp; Flow Matching
-                </a>
-                !
-              </p>
-            </div>
-
-
-            <div className="bg-slate-50 dark:bg-slate-700 rounded-lg p-4 border-l-4 border-slate-500">
-              <div className="flex items-start justify-between mb-2">
-                <span className="text-sm font-semibold text-slate-600 dark:text-slate-400">
-                  2025/12/16
-                </span>
-              </div>
-              <p className="text-slate-700 dark:text-slate-300">
-                Added <strong>Teaching Guide</strong> and <strong>Blog Post</strong> sections for enhanced learning resources and accessible content overview.
-              </p>
-            </div>
-
-            <div className="bg-slate-50 dark:bg-slate-700 rounded-lg p-4 border-l-4 border-slate-500">
-              <div className="flex items-start justify-between mb-2">
-                <span className="text-sm font-semibold text-slate-600 dark:text-slate-400">
-                  2025/12/15
-                </span>
-              </div>
-              <p className="text-slate-700 dark:text-slate-300">
-                Official webpage established to provide comprehensive access to <em>The Principles of Diffusion Models</em> monograph and related resources.
-              </p>
-            </div>
-
-            <div className="bg-slate-50 dark:bg-slate-700 rounded-lg p-4 border-l-4 border-slate-500">
-              <div className="flex items-start justify-between mb-2">
-                <span className="text-sm font-semibold text-slate-600 dark:text-slate-400">
-                  2025/10/24
-                </span>
-              </div>
-              <p className="text-slate-700 dark:text-slate-300">
-                Our book <strong>The Principles of Diffusion Models</strong> was made publicly available on arXiv.
-              </p>
-            </div>
+              return (
+                <div key={idx} className={cardCls}>
+                  <div className="flex items-start justify-between mb-2">
+                    <span className={labelCls}>
+                      {item.isTitleKey ? t(item.dateOrTitle) : item.dateOrTitle}
+                    </span>
+                  </div>
+                  <BilingualBlock
+                    {...pair(item.bodyKey)}
+                    links={item.links}
+                    className="text-slate-700 dark:text-slate-300"
+                  />
+                </div>
+              );
+            })}
           </div>
         </div>
 
@@ -694,7 +652,7 @@ return (
             <div className="flex items-center justify-center gap-3 mb-6">
               <Library className="w-6 h-6 text-orange-400" />
               <h2 className="text-2xl font-semibold text-slate-800 dark:text-slate-100">
-                Access the Book
+                {t('home.accessTitle')}
               </h2>
             </div>
 
@@ -709,10 +667,10 @@ return (
                       className="flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all duration-200 hover:scale-105 bg-orange-400 hover:bg-orange-500 text-white shadow-md"
                     >
                       <Icon className="w-5 h-5" />
-                      {tab.label}
-                      {tab.badge && (
+                      {t(tab.labelKey)}
+                      {tab.badgeKey && (
                         <span className="ml-1.5 inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold leading-none bg-amber-300 text-amber-900 shadow-sm">
-                          {tab.badge}
+                          {t(tab.badgeKey)}
                         </span>
                       )}
                     </button>
@@ -730,10 +688,10 @@ return (
                       className="flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all duration-200 hover:scale-105 bg-orange-400 hover:bg-orange-500 text-white shadow-md"
                     >
                       <Icon className="w-5 h-5" />
-                      {tab.label}
-                      {tab.badge && (
+                      {t(tab.labelKey)}
+                      {tab.badgeKey && (
                         <span className="ml-1.5 inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold leading-none bg-amber-300 text-amber-900 shadow-sm">
-                          {tab.badge}
+                          {t(tab.badgeKey)}
                         </span>
                       )}
                     </button>
@@ -750,7 +708,7 @@ return (
             <div className="flex items-center gap-3">
               <Quote className="w-6 h-6 text-orange-400 dark:text-orange-300" />
               <h2 className="text-2xl font-semibold text-slate-800 dark:text-slate-100">
-                How to Cite
+                {t('home.citeTitle')}
               </h2>
             </div>
 
@@ -761,12 +719,12 @@ return (
               {copied ? (
                 <>
                   <Check className="w-5 h-5" />
-                  Copied!
+                  {t('common.copied')}
                 </>
               ) : (
                 <>
                   <Copy className="w-5 h-5" />
-                  Copy BibTeX
+                  {t('home.copyBibtex')}
                 </>
               )}
             </button>
@@ -782,11 +740,9 @@ return (
         <footer className="mt-12 text-slate-500 text-sm">
           <div className="flex items-center justify-end gap-2 mb-1 text-slate-400 dark:text-slate-500">
             <Users className="w-4 h-4" />
-            <span>{visitorCount.toLocaleString()} visitors</span>
+            <span>{t('home.visitors', { count: visitorCount.toLocaleString() })}</span>
           </div>
-          <p className="text-center">
-            © 2025 The Principles of Diffusion Models. All rights reserved.
-          </p>
+          <p className="text-center">{t('site.copyright')}</p>
         </footer>
       </div>
 

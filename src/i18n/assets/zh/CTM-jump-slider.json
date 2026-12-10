@@ -1,0 +1,19 @@
+{
+  "CTM · Long jump and local diffusion slope": "CTM · 长跳跃与局部扩散斜率",
+  "<strong>One network</strong> learns long jumps and local slopes": "<strong>一个网络</strong>学习长跳跃与局部斜率",
+  "Long jump": "长跳跃",
+  "Infinitesimal jump": "无穷小跳跃",
+  "Drag the thumb or use the arrow keys.": "拖动滑块或使用方向键。",
+  "Full screen": "全屏",
+  "Jump size": "跳跃大小",
+  "ODE trajectory": "ODE 轨迹",
+  "0 (clean)": "0（干净数据）",
+  "T (noise)": "T（噪声）",
+  "Diffusion slope": "扩散斜率",
+  "A is fixed at time t. The slider chooses an earlier target time s. One brown arc marks the jump to the selected point on the original ODE trajectory. The green tangent at A becomes prominent as s approaches t.": "点 A 固定在时刻 t。滑块选择更早的目标时刻 s。一条棕色弧线标出从 A 跳到原 ODE 轨迹上所选点的跳跃。当 s 接近 t 时，A 处的绿色切线会变得突出。",
+  "Large gap": "大间隔",
+  "Zero gap": "零间隔",
+  "Largest illustrated time gap, long jump": "图示最大时间间隔，即长跳跃",
+  "Target time": "目标时刻",
+  "Exit full screen": "退出全屏"
+}

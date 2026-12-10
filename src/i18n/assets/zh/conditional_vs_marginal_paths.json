@@ -1,0 +1,17 @@
+{
+  "Conditional vs Marginal Paths": "条件路径与边缘路径",
+  "Interactive · Conditional Paths vs ODE Trajectories": "交互式 · 条件路径与 ODE 轨迹",
+  "Data lives at two points <code>x₀ ∈ {−μ, +μ}</code>; noise is <code>ε ~ 𝒩(0,1)</code>. Each <strong style=\"color:#999\">gray line</strong> is a <em>conditional path</em> <code>xₜ = (1−t)x₀ + tε</code> — always perfectly straight. Each <strong style=\"color:#c23616\">red curve</strong> is an <em>ODE trajectory</em> following the <em>marginal</em> velocity <code>v(x,t) = 𝔼[ε−x₀ | xₜ=x]</code> — clearly curved, because the velocity averages over all possible (x₀, ε) pairs. <strong>Click on the right edge (t=1) to launch new ODE trajectories.</strong>": "数据位于两个点 <code>x₀ ∈ {−μ, +μ}</code>；噪声为 <code>ε ~ 𝒩(0,1)</code>。每条 <strong style=\"color:#999\">灰色线</strong>都是一条<em>条件路径</em> <code>xₜ = (1−t)x₀ + tε</code>——始终完全笔直。每条 <strong style=\"color:#c23616\">红色曲线</strong>都是一条<em>ODE 轨迹</em>，遵循<em>边缘</em>速度 <code>v(x,t) = 𝔼[ε−x₀ | xₜ=x]</code>——明显弯曲，因为该速度对所有可能的 (x₀, ε) 配对取平均。<strong>点击右边缘（t=1）可发射新的 ODE 轨迹。</strong>",
+  "↺ Reset trajectories": "↺ 重置轨迹",
+  "+ Many trajectories": "+ 添加多条轨迹",
+  "The conditional paths are all straight — by construction. But the <em>ODE trajectories that a sampler actually follows</em> are curved, because the marginal velocity field routes particles nonlinearly toward data modes. This is why <em>linear interpolation ≠ fast sampling</em>: the solver must still trace these curves accurately.": "条件路径按构造都是直线。但<em>采样器实际跟随的 ODE 轨迹</em>是弯曲的，因为边缘速度场以非线性方式将粒子引导至数据模式。这正是<em>线性插值 ≠ 快速采样</em>的原因：求解器仍须准确追踪这些曲线。",
+  "Legend": "图例",
+  "conditional path (straight)": "条件路径（直线）",
+  "ODE trajectory (curved!)": "ODE 轨迹（曲线！）",
+  "Data separation μ =": "数据分离程度 μ =",
+  "t=0 (left) = data": "t=0（左）= 数据",
+  "t=1 (right) = noise": "t=1（右）= 噪声",
+  "ODE goes right→left (sampling)": "ODE 从右到左（采样）",
+  "t (time)": "t（时间）",
+  "x (position)": "x（位置）"
+}

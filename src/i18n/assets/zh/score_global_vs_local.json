@@ -1,0 +1,20 @@
+{
+  "Global vs Local: Two Views of Forward Noising": "全局与局部：前向加噪过程的两种视角",
+  "Interactive · Global vs Local: Two Views of the Same Forward Process": "交互式 · 全局与局部：同一前向过程的两种视角",
+  "<strong>Top row</strong>: the <em>global</em> coefficients <code>&#x3B1;&#x209C;</code> and <code>&#x3C3;&#x209C;</code> (accumulated signal &amp; noise) alongside the <em>local</em> SDE coefficients <code>f(t)</code> and <code>g&#xB2;(t)</code> (instantaneous drift &amp; diffusion). They describe the <strong>same</strong> forward process from different angles.<br /> <strong>Bottom</strong>: a 1D particle starts at <code>x&#x2080;</code>. The <span style=\"color: #1e3a5f\"><strong>blue curve</strong></span> shows x&#x209C; computed via the <em>global formula</em> <code >x&#x209C; = &#x3B1;&#x209C;x&#x2080; + &#x3C3;&#x209C;&#x3B5;</code >. The <span style=\"color: #c23616\"><strong>red dots</strong></span> show x&#x209C; computed by <em>accumulating local SDE steps</em>. They agree &mdash; two views, one process.": "<strong>上排</strong>：<em>全局</em>系数 <code>&#x3B1;&#x209C;</code> 与 <code>&#x3C3;&#x209C;</code>（累积的信号与噪声），以及<em>局部</em> SDE 系数 <code>f(t)</code> 与 <code>g&#xB2;(t)</code>（瞬时漂移与扩散）。它们从不同角度描述<strong>同一个</strong>前向过程。<br /> <strong>下排</strong>：一维粒子从 <code>x&#x2080;</code> 出发。<span style=\"color: #1e3a5f\"><strong>蓝色曲线</strong></span>显示按<em>全局公式</em> <code >x&#x209C; = &#x3B1;&#x209C;x&#x2080; + &#x3C3;&#x209C;&#x3B5;</code > 计算的 x&#x209C;。<span style=\"color: #c23616\"><strong>红色圆点</strong></span>显示按<em>累积局部 SDE 步</em>计算的 x&#x209C;。两者一致 &mdash; 两种视角，同一个过程。",
+  "VP (Cosine)": "VP（余弦）",
+  "Linear (FM)": "线性（FM）",
+  "VE (EDM)": "VE（EDM）",
+  "(accumulated signal & noise) alongside the": "（累积的信号与噪声），以及",
+  "(instantaneous drift & diffusion). They describe the": "（瞬时漂移与扩散）。它们描述的是",
+  "shows xₜ computed via the": "显示按以下方式计算的 xₜ：",
+  "show xₜ computed by": "显示按以下方式计算的 xₜ：",
+  ". They agree — two views, one process.": "。两者一致——两种视角，同一个过程。",
+  "schedule:": "调度：",
+  "time t =": "时间 t =",
+  "Particle trajectory: x\\u209C vs t": "粒子轨迹：xₜ 对 t",
+  "\\u2014 global formula": "— 全局公式",
+  "\\u2022 local SDE steps": "• 局部 SDE 步",
+  "<strong>Top left</strong>: \\u03B1\\u209C (how much signal survives) and \\u03C3\\u209C (how much noise is injected) \\u2014 the <em>global</em> view. <strong>Top right</strong>: f(t) = \\u03B1\\u0307\\u209C/\\u03B1\\u209C (instantaneous drift rate) and g\\u00B2(t) (instantaneous diffusion rate) \\u2014 the <em>local</em> view. They are linked by differentiation: f and g\\u00B2 are determined by \\u03B1 and \\u03C3, and vice versa. <strong>Bottom</strong>: the blue curve and red dots show the <em>same</em> x\\u209C computed both ways. The global formula gives one number directly; the local SDE reaches it by accumulating many tiny steps. Same answer, different bookkeeping.": "<strong>左上</strong>：αₜ（信号保留多少）和 σₜ（注入多少噪声）——<em>全局</em>视角。<strong>右上</strong>：f(t) = α̇ₜ/αₜ（瞬时漂移率）和 g²(t)（瞬时扩散率）——<em>局部</em>视角。它们通过求导关联：f 与 g² 由 α 与 σ 决定，反之亦然。<strong>下排</strong>：蓝色曲线与红色圆点以两种方式计算<strong>同一个</strong> xₜ。全局公式直接给出一个数值；局部 SDE 通过累积许多微小步达到同一数值。答案相同，记账方式不同。",
+  "Cosine (VP)": "余弦（VP）"
+}

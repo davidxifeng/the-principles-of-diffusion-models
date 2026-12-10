@@ -1,0 +1,23 @@
+{
+  "2D Change of Variable — Discrete Layers": "2D Change of Variable — Discrete Layers",
+  "Interactive · 2D Change of Variable: Discrete Layers from Noise to Data": "Interactive · 2D Change of Variable: Discrete Layers from Noise to Data",
+  "Start from Gaussian noise and apply a chain of discrete change-of-variable maps. The slider shows the layer index <code>L = 1,2,⋯,100,⋯,∞</code>. At finite <code>L</code>, the transport is written as a composition of maps <code>Ψ₁ ∘ ⋯ ∘ Ψ_L</code>. At <code>L=∞</code>, this becomes the <strong>continuity equation</strong> <code>∂pₜ/∂t = −∇·(pₜ v)</code>. The deformed background mesh stays visible so you can directly see the Jacobian effect: compressed cells indicate higher density, stretched cells indicate lower density.": "Start from Gaussian noise and apply a chain of discrete change-of-variable maps. The slider shows the layer index <code>L = 1,2,⋯,100,⋯,∞</code>. At finite <code>L</code>, the transport is written as a composition of maps <code>Ψ₁ ∘ ⋯ ∘ Ψ_L</code>. At <code>L=∞</code>, this becomes the <strong>continuity equation</strong> <code>∂pₜ/∂t = −∇·(pₜ v)</code>. The deformed background mesh stays visible so you can directly see the Jacobian effect: compressed cells indicate higher density, stretched cells indicate lower density.",
+  "Discrete transport layer": "Discrete transport layer",
+  "(1 = first map, 100 = data, ∞ = continuous-limit reference)": "(1 = first map, 100 = data, ∞ = continuous-limit reference)",
+  "first map": "first map",
+  "grid deformation": "grid deformation",
+  "density p_L": "density p_L",
+  "trajectories": "trajectories",
+  "particles": "particles",
+  "One big Ψ: noise → Ψ → data": "One big Ψ: noise → Ψ → data",
+  "noise → Ψ₁ → Ψ₂ → data": "noise → Ψ₁ → Ψ₂ → data",
+  "cells compress": "cells compress",
+  "→ density ↑": "→ density ↑",
+  "L = ∞<div class=\"sub\">continuous limit</div>": "L = ∞<div class=\"sub\">continuous limit</div>",
+  "L = 1<div class=\"sub\">first map</div>": "L = 1<div class=\"sub\">first map</div>",
+  "L = 100<div class=\"sub\">data state</div>": "L = 100<div class=\"sub\">data state</div>",
+  "<strong>L = 1:</strong> One big change-of-variable Ψ. Each particle jumps in a straight line from noise to data. The grid deforms in one shot — cells near data modes compress (density ↑), cells in between stretch (density ↓). This is the standard formula: <strong>p₁(x₁) = p₀(Ψ⁻¹(x₁)) · |det ∂Ψ⁻¹/∂x₁|</strong>.": "<strong>L = 1:</strong> One big change-of-variable Ψ. Each particle jumps in a straight line from noise to data. The grid deforms in one shot — cells near data modes compress (density ↑), cells in between stretch (density ↓). This is the standard formula: <strong>p₁(x₁) = p₀(Ψ⁻¹(x₁)) · |det ∂Ψ⁻¹/∂x₁|</strong>.",
+  "<strong>L = 2:</strong> 2 chained maps Ψ₁ ∘ Ψ₂. Each step is a smaller change-of-variable — trajectories have 2 visible segments. The Jacobians multiply, or in log form add up: <strong>log p_T = log p₀ − Σₖ log|det ∂Ψₖ/∂x|</strong>.": "<strong>L = 2:</strong> 2 chained maps Ψ₁ ∘ Ψ₂. Each step is a smaller change-of-variable — trajectories have 2 visible segments. The Jacobians multiply, or in log form add up: <strong>log p_T = log p₀ − Σₖ log|det ∂Ψₖ/∂x|</strong>.",
+  "<strong>L = ∞:</strong> The continuous limit. Infinitely many infinitesimal change-of-variable maps give the <strong>continuity equation: ∂pₜ/∂t = −∇·(pₜ v)</strong>. The grid deformation is the true flow map in the continuous limit.": "<strong>L = ∞:</strong> The continuous limit. Infinitely many infinitesimal change-of-variable maps give the <strong>continuity equation: ∂pₜ/∂t = −∇·(pₜ v)</strong>. The grid deformation is the true flow map in the continuous limit.",
+  "noise → Ψ₁ → Ψ₂ → ⋯ → Ψ_{0} → data": "noise → Ψ₁ → Ψ₂ → ⋯ → Ψ_{0} → data"
+}

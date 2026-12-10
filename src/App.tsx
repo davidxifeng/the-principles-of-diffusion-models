@@ -8,6 +8,7 @@ import TeachingGuide from './pages/TeachingGuide';
 import Errata from './pages/Errata';
 import Codes from './pages/Codes';
 import { trackVisitor } from './lib/visitorTracking';
+import { LanguageProvider } from './i18n/LanguageContext';
 
 function App() {
   useEffect(() => {
@@ -15,17 +16,19 @@ function App() {
   }, []);
 
   return (
-    <HashRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/blog" element={<BlogPost />} />
-        <Route path="/read-online" element={<ReadOnline />} />
-        <Route path="/publisher" element={<Publisher />} />
-        <Route path="/teaching" element={<TeachingGuide />} />
-        <Route path="/errata" element={<Errata />} />
-        <Route path="/codes" element={<Codes />} />
-      </Routes>
-    </HashRouter>
+    <LanguageProvider>
+      <HashRouter>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/blog" element={<BlogPost />} />
+          <Route path="/read-online" element={<ReadOnline />} />
+          <Route path="/publisher" element={<Publisher />} />
+          <Route path="/teaching" element={<TeachingGuide />} />
+          <Route path="/errata" element={<Errata />} />
+          <Route path="/codes" element={<Codes />} />
+        </Routes>
+      </HashRouter>
+    </LanguageProvider>
   );
 }
 

@@ -1,8 +1,11 @@
 import { Moon, Sun } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import LanguageToggle from './LanguageToggle';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function DarkModeToggle() {
   const [isDark, setIsDark] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
     const stored = localStorage.getItem('darkMode');
@@ -26,16 +29,21 @@ export default function DarkModeToggle() {
   };
 
   return (
-    <button
-      onClick={toggleDark}
-      className="fixed top-6 right-6 z-50 p-3 rounded-full bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl transition-all duration-200 border border-slate-200 dark:border-slate-700"
-      aria-label="Toggle dark mode"
-    >
-      {isDark ? (
-        <Sun className="w-5 h-5 text-orange-400" />
-      ) : (
-        <Moon className="w-5 h-5 text-slate-700" />
-      )}
-    </button>
+    <div className="fixed top-4 right-4 z-50 flex items-center gap-2 sm:top-5 sm:right-6">
+      <LanguageToggle />
+      <button
+        type="button"
+        onClick={toggleDark}
+        className="rounded-full border border-slate-200 bg-white/95 p-2.5 shadow-lg backdrop-blur transition-all duration-200 hover:shadow-xl dark:border-slate-700 dark:bg-slate-800/95"
+        aria-label={t('common.toggleDarkMode')}
+        title={t('common.toggleDarkMode')}
+      >
+        {isDark ? (
+          <Sun className="h-5 w-5 text-orange-400" />
+        ) : (
+          <Moon className="h-5 w-5 text-slate-700" />
+        )}
+      </button>
+    </div>
   );
 }

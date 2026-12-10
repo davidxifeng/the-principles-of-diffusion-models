@@ -1,0 +1,23 @@
+{
+  "2D Change of Variable — Discrete Layers": "二维变量替换法则 —— 离散层",
+  "Interactive · 2D Change of Variable: Discrete Layers from Noise to Data": "交互式 · 二维变量替换法则：从噪声到数据的离散层",
+  "Start from Gaussian noise and apply a chain of discrete change-of-variable maps. The slider shows the layer index <code>L = 1,2,⋯,100,⋯,∞</code>. At finite <code>L</code>, the transport is written as a composition of maps <code>Ψ₁ ∘ ⋯ ∘ Ψ_L</code>. At <code>L=∞</code>, this becomes the <strong>continuity equation</strong> <code>∂pₜ/∂t = −∇·(pₜ v)</code>. The deformed background mesh stays visible so you can directly see the Jacobian effect: compressed cells indicate higher density, stretched cells indicate lower density.": "从高斯噪声出发，施加一链离散的变量替换映射。滑块显示层索引 <code>L = 1,2,⋯,100,⋯,∞</code>。当 <code>L</code> 有限时，传输写为映射的复合 <code>Ψ₁ ∘ ⋯ ∘ Ψ_L</code>。当 <code>L=∞</code> 时，它变为<strong>连续性方程</strong> <code>∂pₜ/∂t = −∇·(pₜ v)</code>。形变的背景网格保持可见，以便直接看到雅可比效应：单元格压缩表示密度更高，拉伸表示密度更低。",
+  "Discrete transport layer": "离散传输层",
+  "(1 = first map, 100 = data, ∞ = continuous-limit reference)": "（1 = 第一个映射，100 = 数据，∞ = 连续极限参考）",
+  "first map": "第一个映射",
+  "grid deformation": "网格形变",
+  "density p_L": "密度 p_L",
+  "trajectories": "轨迹",
+  "particles": "粒子",
+  "One big Ψ: noise → Ψ → data": "一个大的 Ψ：噪声 → Ψ → 数据",
+  "noise → Ψ₁ → Ψ₂ → data": "噪声 → Ψ₁ → Ψ₂ → 数据",
+  "cells compress": "单元格压缩",
+  "→ density ↑": "→ 密度 ↑",
+  "L = ∞<div class=\"sub\">continuous limit</div>": "L = ∞<div class=\"sub\">连续极限</div>",
+  "L = 1<div class=\"sub\">first map</div>": "L = 1<div class=\"sub\">第一个映射</div>",
+  "L = 100<div class=\"sub\">data state</div>": "L = 100<div class=\"sub\">数据状态</div>",
+  "<strong>L = 1:</strong> One big change-of-variable Ψ. Each particle jumps in a straight line from noise to data. The grid deforms in one shot — cells near data modes compress (density ↑), cells in between stretch (density ↓). This is the standard formula: <strong>p₁(x₁) = p₀(Ψ⁻¹(x₁)) · |det ∂Ψ⁻¹/∂x₁|</strong>.": "<strong>L = 1：</strong> 一次大的变量替换 Ψ。每个粒子从噪声沿直线跳到数据。网格一次性形变——靠近数据模态的单元格压缩（密度 ↑），模态之间单元格拉伸（密度 ↓）。这是标准公式：<strong>p₁(x₁) = p₀(Ψ⁻¹(x₁)) · |det ∂Ψ⁻¹/∂x₁|</strong>。",
+  "<strong>L = 2:</strong> 2 chained maps Ψ₁ ∘ Ψ₂. Each step is a smaller change-of-variable — trajectories have 2 visible segments. The Jacobians multiply, or in log form add up: <strong>log p_T = log p₀ − Σₖ log|det ∂Ψₖ/∂x|</strong>.": "<strong>L = 2：</strong>2 个串联映射 Ψ₁ ∘ Ψ₂。每一步都是更小的变量替换——轨迹有 2 条可见线段。雅可比相乘，或在对数形式下相加：<strong>log p_T = log p₀ − Σₖ log|det ∂Ψₖ/∂x|</strong>。",
+  "<strong>L = ∞:</strong> The continuous limit. Infinitely many infinitesimal change-of-variable maps give the <strong>continuity equation: ∂pₜ/∂t = −∇·(pₜ v)</strong>. The grid deformation is the true flow map in the continuous limit.": "<strong>L = ∞：</strong>连续极限。无穷多个无穷小变量替换映射给出<strong>连续性方程：∂pₜ/∂t = −∇·(pₜ v)</strong>。网格形变即连续极限下的真实流映射。",
+  "noise → Ψ₁ → Ψ₂ → ⋯ → Ψ_{0} → data": "噪声 → Ψ₁ → Ψ₂ → ⋯ → Ψ_{0} → 数据"
+}

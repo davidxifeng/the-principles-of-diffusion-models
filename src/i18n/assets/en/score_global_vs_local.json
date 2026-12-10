@@ -1,0 +1,20 @@
+{
+  "Global vs Local: Two Views of Forward Noising": "Global vs Local: Two Views of Forward Noising",
+  "Interactive · Global vs Local: Two Views of the Same Forward Process": "Interactive · Global vs Local: Two Views of the Same Forward Process",
+  "<strong>Top row</strong>: the <em>global</em> coefficients <code>&#x3B1;&#x209C;</code> and <code>&#x3C3;&#x209C;</code> (accumulated signal &amp; noise) alongside the <em>local</em> SDE coefficients <code>f(t)</code> and <code>g&#xB2;(t)</code> (instantaneous drift &amp; diffusion). They describe the <strong>same</strong> forward process from different angles.<br /> <strong>Bottom</strong>: a 1D particle starts at <code>x&#x2080;</code>. The <span style=\"color: #1e3a5f\"><strong>blue curve</strong></span> shows x&#x209C; computed via the <em>global formula</em> <code >x&#x209C; = &#x3B1;&#x209C;x&#x2080; + &#x3C3;&#x209C;&#x3B5;</code >. The <span style=\"color: #c23616\"><strong>red dots</strong></span> show x&#x209C; computed by <em>accumulating local SDE steps</em>. They agree &mdash; two views, one process.": "<strong>Top row</strong>: the <em>global</em> coefficients <code>&#x3B1;&#x209C;</code> and <code>&#x3C3;&#x209C;</code> (accumulated signal &amp; noise) alongside the <em>local</em> SDE coefficients <code>f(t)</code> and <code>g&#xB2;(t)</code> (instantaneous drift &amp; diffusion). They describe the <strong>same</strong> forward process from different angles.<br /> <strong>Bottom</strong>: a 1D particle starts at <code>x&#x2080;</code>. The <span style=\"color: #1e3a5f\"><strong>blue curve</strong></span> shows x&#x209C; computed via the <em>global formula</em> <code >x&#x209C; = &#x3B1;&#x209C;x&#x2080; + &#x3C3;&#x209C;&#x3B5;</code >. The <span style=\"color: #c23616\"><strong>red dots</strong></span> show x&#x209C; computed by <em>accumulating local SDE steps</em>. They agree &mdash; two views, one process.",
+  "VP (Cosine)": "VP (Cosine)",
+  "Linear (FM)": "Linear (FM)",
+  "VE (EDM)": "VE (EDM)",
+  "(accumulated signal & noise) alongside the": "(accumulated signal & noise) alongside the",
+  "(instantaneous drift & diffusion). They describe the": "(instantaneous drift & diffusion). They describe the",
+  "shows xₜ computed via the": "shows xₜ computed via the",
+  "show xₜ computed by": "show xₜ computed by",
+  ". They agree — two views, one process.": ". They agree — two views, one process.",
+  "schedule:": "schedule:",
+  "time t =": "time t =",
+  "Particle trajectory: x\\u209C vs t": "Particle trajectory: x\\u209C vs t",
+  "\\u2014 global formula": "\\u2014 global formula",
+  "\\u2022 local SDE steps": "\\u2022 local SDE steps",
+  "<strong>Top left</strong>: \\u03B1\\u209C (how much signal survives) and \\u03C3\\u209C (how much noise is injected) \\u2014 the <em>global</em> view. <strong>Top right</strong>: f(t) = \\u03B1\\u0307\\u209C/\\u03B1\\u209C (instantaneous drift rate) and g\\u00B2(t) (instantaneous diffusion rate) \\u2014 the <em>local</em> view. They are linked by differentiation: f and g\\u00B2 are determined by \\u03B1 and \\u03C3, and vice versa. <strong>Bottom</strong>: the blue curve and red dots show the <em>same</em> x\\u209C computed both ways. The global formula gives one number directly; the local SDE reaches it by accumulating many tiny steps. Same answer, different bookkeeping.": "<strong>Top left</strong>: \\u03B1\\u209C (how much signal survives) and \\u03C3\\u209C (how much noise is injected) \\u2014 the <em>global</em> view. <strong>Top right</strong>: f(t) = \\u03B1\\u0307\\u209C/\\u03B1\\u209C (instantaneous drift rate) and g\\u00B2(t) (instantaneous diffusion rate) \\u2014 the <em>local</em> view. They are linked by differentiation: f and g\\u00B2 are determined by \\u03B1 and \\u03C3, and vice versa. <strong>Bottom</strong>: the blue curve and red dots show the <em>same</em> x\\u209C computed both ways. The global formula gives one number directly; the local SDE reaches it by accumulating many tiny steps. Same answer, different bookkeeping.",
+  "Cosine (VP)": "Cosine (VP)"
+}

@@ -1,0 +1,19 @@
+{
+  "CTM · Long jump and local diffusion slope": "CTM · Long jump and local diffusion slope",
+  "<strong>One network</strong> learns long jumps and local slopes": "<strong>One network</strong> learns long jumps and local slopes",
+  "Long jump": "Long jump",
+  "Infinitesimal jump": "Infinitesimal jump",
+  "Drag the thumb or use the arrow keys.": "Drag the thumb or use the arrow keys.",
+  "Full screen": "Full screen",
+  "Jump size": "Jump size",
+  "ODE trajectory": "ODE trajectory",
+  "0 (clean)": "0 (clean)",
+  "T (noise)": "T (noise)",
+  "Diffusion slope": "Diffusion slope",
+  "A is fixed at time t. The slider chooses an earlier target time s. One brown arc marks the jump to the selected point on the original ODE trajectory. The green tangent at A becomes prominent as s approaches t.": "A is fixed at time t. The slider chooses an earlier target time s. One brown arc marks the jump to the selected point on the original ODE trajectory. The green tangent at A becomes prominent as s approaches t.",
+  "Large gap": "Large gap",
+  "Zero gap": "Zero gap",
+  "Largest illustrated time gap, long jump": "Largest illustrated time gap, long jump",
+  "Target time": "Target time",
+  "Exit full screen": "Exit full screen"
+}

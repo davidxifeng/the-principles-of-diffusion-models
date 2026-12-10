@@ -1,0 +1,11 @@
+{
+  "Noise Schedule Explorer": "Noise Schedule Explorer",
+  "Interactive · Noise Schedule Explorer": "Interactive · Noise Schedule Explorer",
+  "All schedules define <code>xₜ = αₜ x₀ + σₜ ε</code>. They fall into three families depending on how αₜ and σₜ relate. Toggle schedules below, then drag the slider to noisify the cat under each simultaneously.": "All schedules define <code>xₜ = αₜ x₀ + σₜ ε</code>. They fall into three families depending on how αₜ and σₜ relate. Toggle schedules below, then drag the slider to noisify the cat under each simultaneously.",
+  "αₜ (signal remaining)": "αₜ (signal remaining)",
+  "σₜ (noise injected)": "σₜ (noise injected)",
+  "drag to noisify →": "drag to noisify →",
+  "Variance Preserving (VP)": "Variance Preserving (VP)",
+  "Variance Exploding (VE)": "Variance Exploding (VE)",
+  "Linear Interpolation": "Linear Interpolation"
+}

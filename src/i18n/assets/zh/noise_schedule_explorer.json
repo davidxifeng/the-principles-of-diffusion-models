@@ -1,0 +1,11 @@
+{
+  "Noise Schedule Explorer": "噪声调度探索器",
+  "Interactive · Noise Schedule Explorer": "交互式 · 噪声调度探索器",
+  "All schedules define <code>xₜ = αₜ x₀ + σₜ ε</code>. They fall into three families depending on how αₜ and σₜ relate. Toggle schedules below, then drag the slider to noisify the cat under each simultaneously.": "所有调度都定义 <code>xₜ = αₜ x₀ + σₜ ε</code>。按 αₜ 与 σₜ 的关系分为三类。切换下方调度，再拖动滑块，同时对每种调度下的猫图像加噪。",
+  "αₜ (signal remaining)": "αₜ（剩余信号）",
+  "σₜ (noise injected)": "σₜ（注入噪声）",
+  "drag to noisify →": "拖动加噪 →",
+  "Variance Preserving (VP)": "方差保持（VP）",
+  "Variance Exploding (VE)": "方差爆炸（VE）",
+  "Linear Interpolation": "线性插值"
+}

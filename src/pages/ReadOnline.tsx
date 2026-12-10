@@ -2,36 +2,46 @@ import { ArrowLeft, BookOpen } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ScrollToTop from '../components/ScrollToTop';
 import DarkModeToggle from '../components/DarkModeToggle';
+import { useLanguage } from '../i18n/LanguageContext';
+import { BilingualBlock, BilingualHeading } from '../i18n/Bilingual';
 
 export default function ReadOnline() {
+  const { t, pair } = useLanguage();
+
   return (
     <div className="min-h-screen bg-white dark:bg-slate-900">
       <DarkModeToggle />
-      <div className="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto px-4 pt-20 pb-12 sm:px-6 sm:pt-14 lg:px-8">
         <Link
           to="/"
           onClick={() => sessionStorage.setItem('scrollToTab', 'read-online')}
           className="inline-flex items-center gap-2 text-orange-400 hover:text-orange-500 mb-8 transition-colors font-medium"
         >
           <ArrowLeft className="w-5 h-5" />
-          Back to Home
+          {t('common.backToHome')}
         </Link>
 
-        <div className="bg-white rounded-xl shadow-lg border border-slate-200 p-12 text-center">
+        <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 p-12 text-center">
           <div className="flex justify-center mb-6">
-            <div className="bg-orange-100 p-6 rounded-full">
-              <BookOpen className="w-16 h-16 text-orange-500" />
+            <div className="bg-orange-100 dark:bg-orange-500/15 p-6 rounded-full">
+              <BookOpen className="w-16 h-16 text-orange-500 dark:text-orange-400" />
             </div>
           </div>
-          <h1 className="text-3xl font-bold text-slate-900 mb-4">
-            Read Online
-          </h1>
-          <p className="text-lg text-slate-600 mb-6">
-            The online reading version will be available soon.
-          </p>
-          <p className="text-slate-500">
-            This page will link to a dedicated GitHub page for reading the full book online.
-          </p>
+          <BilingualHeading
+            as="h1"
+            {...pair('readOnline.title')}
+            className="text-3xl font-bold text-slate-900 dark:text-slate-100 mb-4"
+          />
+          <BilingualBlock
+            {...pair('readOnline.p1')}
+            className="text-lg text-slate-600 dark:text-slate-300 mb-6"
+            enClassName="text-left"
+          />
+          <BilingualBlock
+            {...pair('readOnline.p2')}
+            className="text-slate-500 dark:text-slate-400"
+            enClassName="text-left"
+          />
         </div>
       </div>
 

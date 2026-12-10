@@ -1,0 +1,17 @@
+{
+  "Score Function: Arrows Point Uphill": "分数函数：箭头指向上坡",
+  "Interactive &middot; The Score Function: Arrows Point Uphill on the Density Landscape": "交互式 &middot; 分数函数：箭头在密度地形上指向上坡",
+  "The <strong>score</strong> &#x2207;<sub>x</sub>log p<sub>t</sub>(x) is the gradient of the log-density. At each point x, it points toward where the density p<sub>t</sub> is <em>higher</em> &mdash; like an arrow pointing uphill on a landscape. The <span style=\"color:#1e3a5f\"><strong>blue surface</strong></span> is the density p<sub>t</sub>(x) in 2D, viewed as a 3D landscape. The <span style=\"color:#c23616\"><strong>red arrows</strong></span> on the ground plane are the score field. Drag <strong>t</strong> to watch the landscape flatten and the arrows change.": "<strong>分数</strong> &#x2207;<sub>x</sub>log p<sub>t</sub>(x) 是对数密度的梯度。在每一点 x，它指向密度 p<sub>t</sub> <em>更高</em>的方向 &mdash; 就像箭头在地形上指向上坡。<span style=\"color:#1e3a5f\"><strong>蓝色曲面</strong></span>是二维密度 p<sub>t</sub>(x)，作为三维地形呈现。<span style=\"color:#c23616\"><strong>红色箭头</strong></span>位于地面平面上，表示分数场。拖动 <strong>t</strong>，观察地形变平、箭头变化。",
+  "Interactive · The Score Function: Arrows Point Uphill on the Density Landscape": "交互式 · 分数函数：箭头在密度地形上指向上坡",
+  "— like an arrow pointing uphill on a landscape. The": "— 就像箭头在地形上指向上坡。",
+  "noise level t =": "噪声水平 t =",
+  "(0 = sharp peaks, 1 = flat noise)": "（0 = 尖锐峰值，1 = 平坦噪声）",
+  "score arrows": "分数箭头",
+  "density surface": "密度曲面",
+  "p\\u209C(x) (density landscape)": "pₜ(x)（密度地形）",
+  "\\u2207log p\\u209C(x) (score arrows)": "∇log pₜ(x)（分数箭头）",
+  "arrows point uphill \\u2192 toward higher density": "箭头指向上坡 → 指向更高密度",
+  "<strong>Low noise (t \\u2248 0):</strong> The density has sharp, tall peaks at the data modes. Score arrows are <em>strong</em> and point sharply inward toward each peak \\u2014 like steep hillsides. Between peaks, arrows point toward the nearest mode. This is the regime where the score field carries the most information about the data structure.": "<strong>低噪声（t ≈ 0）：</strong>密度在数据模式处有尖锐的高峰。分数箭头<em>很强</em>，尖锐地朝向每个峰值内部——就像陡峭的山坡。峰值之间，箭头指向最近的模式。这正是分数场包含最多数据结构信息的区间。",
+  "<strong>High noise (t \\u2248 1):</strong> The density is nearly a flat Gaussian mound. Score arrows are <em>weak</em> and point gently toward the center \\u2014 the landscape is almost flat. The modes have merged. This is why denoising is easy at high noise (just point toward center) but hard at low noise (must resolve multiple peaks).": "<strong>高噪声（t ≈ 1）：</strong>密度近似为平坦的高斯丘。分数箭头<em>很弱</em>，温和地指向中心——地形几乎平坦。各模式已经合并。这就是为什么高噪声下去噪容易（只需指向中心），而低噪声下去噪困难（必须分辨多个峰值）。",
+  "<strong>Intermediate noise (t =": "<strong>中间噪声（t ="
+}
