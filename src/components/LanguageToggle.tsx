@@ -6,6 +6,7 @@ const OPTIONS: Array<{ value: LanguageMode; label: string; title: string }> = [
   { value: 'zh', label: '中文', title: '中文版 (Chinese)' },
   { value: 'bilingual', label: '双语', title: '中英双语对照 (ZH + EN)' },
   { value: 'en', label: 'EN', title: 'English Original' },
+  { value: 'ja', label: '日文', title: '日本語版 (Japanese)' },
   { value: 'en-ja', label: '英日', title: '英日双语对照 (JA + EN)' },
   { value: 'zh-ja', label: '中日', title: '中日双语对照 (ZH + JA)' },
 ];

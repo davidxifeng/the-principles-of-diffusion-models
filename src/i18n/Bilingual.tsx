@@ -43,6 +43,14 @@ export function BilingualBlock({
       </Tag>
     );
   }
+  if (mode === 'ja') {
+    return (
+      <Tag className={className}>
+        <RichText text={ja ?? en} math={math} blockMath={blockMath} links={links} />
+      </Tag>
+    );
+  }
+
 
   const primaryText = mode === 'en-ja' ? (ja ?? en) : zh;
   const secondaryText = mode === 'zh-ja' ? (ja ?? en) : en;
@@ -126,7 +134,7 @@ export function BilingualHeading({
 }: BilingualHeadingProps) {
   const { mode } = useLanguage();
   const Tag = as;
-  const primaryText = mode === 'en' ? en : mode === 'en-ja' ? (ja ?? en) : zh;
+  const primaryText = mode === 'en' ? en : mode === 'ja' || mode === 'en-ja' ? (ja ?? en) : zh;
   const secondaryText = mode === 'zh-ja' ? (ja ?? en) : en;
   const secondaryLang = mode === 'zh-ja' ? 'ja' : 'en';
   const tocTitle = stripTags(primaryText);
@@ -147,7 +155,7 @@ export function BilingualHeading({
       data-toc-level={tocLevel}
       className={className}
     >
-      {mode === 'en' || mode === 'zh' ? (
+      {mode === 'en' || mode === 'zh' || mode === 'ja' ? (
         <RichText text={primaryText} math={math} links={links} />
       ) : (
         <>
@@ -176,6 +184,6 @@ interface BilingualInlineProps {
 export function BilingualInline({ en, zh, ja, className }: BilingualInlineProps) {
   const { mode } = useLanguage();
   if (mode === 'en') return <span className={className}>{en}</span>;
-  if (mode === 'en-ja') return <span className={className}>{ja ?? en}</span>;
+  if (mode === 'ja' || mode === 'en-ja') return <span className={className}>{ja ?? en}</span>;
   return <span className={className}>{zh}</span>;
 }

@@ -1,4 +1,4 @@
-export type LanguageMode = 'zh' | 'bilingual' | 'en' | 'en-ja' | 'zh-ja';
+export type LanguageMode = 'zh' | 'bilingual' | 'en' | 'ja' | 'en-ja' | 'zh-ja';
 
 export interface RichLinkMeta {
   href: string;
