@@ -36,6 +36,14 @@ const iclrBibTeX = String.raw`@inproceedings{lai2026tracingtheprinciples,
 const IMAGE_FALLBACK_SVG =
   'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="800" height="400"%3E%3Crect width="800" height="400" fill="%23f1f5f9"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="18" fill="%2364748b"%3EPlaceholder: Add your image to /public/assets/%3C/text%3E%3C/svg%3E';
 
+function resolveAssetUrl(src: string): string {
+  if (src.startsWith('/')) {
+    const base = import.meta.env.BASE_URL || '/';
+    return `${base.replace(/\/$/, '')}${src}`;
+  }
+  return src;
+}
+
 type TocItem = {
   id: string;
   title: string;
@@ -311,7 +319,7 @@ function InteractivePanel({
 
   // Keep iframe src stable across live toggles (postMessage switches language without reload)
   const [initialLocale] = useState(uiLocale);
-  const iframeSrc = `${src}?lang=${initialLocale}`;
+  const iframeSrc = `${resolveAssetUrl(src)}?lang=${initialLocale}`;
 
   return (
     <div
@@ -496,7 +504,7 @@ function renderBlogNodes(nodes: BlogNode[], prefix: string, mode: LanguageMode):
         const alt = mode === 'en' ? altPair.en : altPair.zh;
         const imgEl = (
           <img
-            src={node.src}
+            src={resolveAssetUrl(node.src)}
             alt={alt}
             className={node.imgClassName || 'block w-full h-auto'}
             onError={(e) => {
@@ -539,7 +547,7 @@ function renderBlogNodes(nodes: BlogNode[], prefix: string, mode: LanguageMode):
                 return (
                   <div key={itemKey} className={item.wrapperClassName || 'mb-3'}>
                     <img
-                      src={item.src}
+                      src={resolveAssetUrl(item.src)}
                       alt={alt}
                       className={item.imgClassName || 'block w-full h-auto'}
                       onError={(e) => {
